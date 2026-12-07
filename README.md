@@ -22,6 +22,12 @@ The workflow opens on a **welcome page** that congratulates the practice, shows 
 
 Each setup step has a recommendation note ("73% of ophthalmologists in our network...") and a "Reset to recommended" button. A side panel projects the share of calls resolved without staff and updates as settings change.
 
+## Layout and navigation
+
+- On desktop the middle section scrolls on its own while a fixed panel on the right stays in view: practice results on the welcome page, and training readiness plus projected impact on every setup step.
+- Any step can be opened at any time from the sidebar. A step gets its checkmark only when the user presses **Confirm**, and the overall setup progress bar sits next to *Autosaved*.
+- **Review & launch** includes a playable sample call (glasses order, booking an exam, urgent symptom) that follows the user's settings.
+
 ## Sample data
 
 Network statistics, projections, practice details and 555 phone numbers are placeholders for the demo.
