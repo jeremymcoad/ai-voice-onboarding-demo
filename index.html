@@ -24,15 +24,15 @@ html,body{height:100%}
 body{margin:0;background:var(--bg) var(--grad) fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
-aside.side{color:var(--ink);padding:24px 14px 20px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+aside.side{color:var(--ink);padding:20px 14px 16px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:hidden}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap;padding:0 8px;color:var(--leafd);letter-spacing:-.01em}
 .mark{width:30px;height:30px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;flex:none}
-.cust{background:color-mix(in srgb,var(--panel) 65%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.cust{background:color-mix(in srgb,var(--panel) 65%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cust b{display:block;font-size:14px}
 .cust span{color:var(--mute);font-size:13px}
-.slab{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em;padding:0 8px;margin-bottom:-10px}
+.slab{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em;padding:0 8px;margin-bottom:-8px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.steps button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);min-height:42px}
+.steps button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);min-height:38px;white-space:nowrap}
 .steps button:hover:not([disabled]){background:color-mix(in srgb,var(--panel) 55%,transparent)}
 .steps button:focus-visible{outline:2px solid var(--leaf)}
 .steps button[disabled]{cursor:default;opacity:.5}
@@ -41,6 +41,7 @@ aside.side{color:var(--ink);padding:24px 14px 20px;display:flex;flex-direction:c
 .steps .on .n{border-color:var(--leaf);color:var(--leafd)}
 .steps .done .n{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .sidefoot{margin-top:auto;font-size:13px;color:var(--mute);padding:0 8px}
+@media(max-height:700px){aside.side{gap:10px;padding-top:14px}.steps button{min-height:31px;padding:4px 10px;font-size:13px}.steps .n{width:20px;height:20px;font-size:11px}.cust{padding:6px 10px;font-size:13px}}
 .bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--leaf) 18%,transparent);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--leaf);transition:width .4s}
 .wrap{margin:14px 14px 14px 0;background:var(--panel);border-radius:20px;box-shadow:0 10px 40px rgba(70,50,170,.08);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);align-self:start;min-height:calc(100% - 28px);overflow:hidden;display:flex;flex-direction:column}
@@ -201,6 +202,31 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .blocked{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ambt);color:var(--amberd);border-radius:12px;padding:12px 14px;font-size:15px}
 .blocked p{margin:0;flex:1 1 240px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
+.fab{position:fixed;right:24px;bottom:24px;z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--leaf);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(80,60,200,.35)}
+.fab:hover{background:var(--leafd)}
+.fab:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.fab[aria-expanded=true]{display:none}
+.chat{position:fixed;right:24px;bottom:24px;z-index:21;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100vh - 48px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(50,30,140,.22);display:flex;flex-direction:column;overflow:hidden}
+.chat[hidden]{display:none}
+.chd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:var(--leaf);color:#fff}
+.chd .vav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.2);flex:none}
+.chd b{display:block;font-size:15px}
+.chd small{font-size:12px;opacity:.85}
+.chd button{all:unset;margin-left:auto;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.chd button:hover{background:rgba(255,255,255,.15)}
+.chd button:focus-visible{outline:2px solid #fff}
+.clog{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--soft)}
+.cm{max-width:85%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.45;align-self:flex-start;animation:rise .25s ease-out}
+.cm.u{align-self:flex-end;background:var(--leaf);border-color:var(--leaf);color:#fff;border-radius:14px 14px 4px 14px}
+.cm.sys{align-self:center;background:var(--tealt);border-color:transparent;color:var(--teald);font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px}
+.cm.typing{color:var(--mute);letter-spacing:3px}
+.cq{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.cq button{all:unset;flex:none;cursor:pointer;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--tintb);color:var(--leafd);background:var(--tint);white-space:nowrap}
+.cq button:focus-visible{outline:2px solid var(--leaf)}
+.cf{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.cf input{flex:1;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.cf input:focus-visible{outline:2px solid var(--leaf);border-color:transparent}
+@media(max-width:600px){.fab{right:16px;bottom:16px}.chat{right:0;bottom:0;width:100vw;height:85vh;border-radius:18px 18px 0 0}}
 .vopts{display:grid;gap:8px}
 .vopts .opt{flex-direction:row;align-items:center;gap:14px;padding:10px 14px}
 .vname{display:flex;flex-direction:column;flex:1}
@@ -219,8 +245,8 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .ald input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--leaf);flex:none}
 .ald b{display:block;font-size:15px}
 .ald span{font-size:14px;color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch;background:linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--teal) 10%,var(--card)));border:1px solid var(--tintb);border-radius:18px;padding:clamp(20px,3vw,32px)}
-.hero .hh{font-size:clamp(30px,3.4vw,42px);line-height:1.08;margin:14px 0 12px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px;align-items:stretch;background:linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--teal) 10%,var(--card)));border:1px solid var(--tintb);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.hero .hh{font-size:clamp(28px,2.8vw,40px);overflow-wrap:break-word;line-height:1.08;margin:14px 0 12px}
 .hero p{margin:0 0 20px;max-width:58ch}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px;color:var(--mute)}
 .btn.lg{min-height:50px;padding:0 26px;font-size:16px}
@@ -275,7 +301,7 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 <div class="app">
   <aside class="side" aria-label="Setup steps">
     <div class="brand"><div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>ModVoice Onboarding</div>
-    <div class="cust"><b>Shafer Vision Institute</b><span>Customer workspace · Go-live setup</span></div>
+    <div class="cust" title="Customer workspace">Shafer Vision Institute</div>
     <div class="slab">ONBOARDING</div>
     <ol class="steps" id="steps"></ol>
     <div class="sidefoot"><span id="prog">Step 1 of 9</span><div class="bar"><i id="progbar"></i></div></div>
@@ -290,6 +316,13 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
     </div>
   </div>
 </div>
+<button id="chatfab" class="fab" aria-label="Chat with your agent" aria-expanded="false" aria-controls="chat" title="Chat with your agent"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></button>
+<section id="chat" class="chat" hidden role="dialog" aria-labelledby="chatname">
+  <div class="chd"><span class="vav" id="chatav">A</span><div><b id="chatname">Ava</b><small>Test chat · uses your current settings</small></div><button id="chatx" aria-label="Close chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="chatlog" class="clog" aria-live="polite"></div>
+  <div class="cq" id="chatq"></div>
+  <form id="chatf" class="cf"><input id="chatin" type="text" placeholder="Type a message as a patient" aria-label="Message" autocomplete="off"><button class="btn p">Send</button></form>
+</section>
 <script>
 {
 const ic={
@@ -302,6 +335,7 @@ bigcheck:'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#f
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPECS=['Allergy','Dermatology','ENT','Gastroenterology','General Surgery','OBGYN','Ophthalmology','Orthopedics','Pain Management','Plastic Surgery','Podiatry','Urology'];
 const STEPS=['Specialty','Practice profile','Voice & greeting','Call types','Scheduling rules','Urgent triage','Integrations','ModRepo','Review & launch'];
+const SHORT=['Specialty','Practice','Voice','Call types','Scheduling','Triage','Integrations','ModRepo','Launch'];
 const WEEKLY=2140;
 const INTENTS=[
 {id:'sched',n:'New appointment scheduling',d:'Comprehensive, diabetic, contact lens and follow-up exams',share:31,rate:.96,rec:1},
@@ -469,7 +503,7 @@ const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section clas
 <p>In the next 9 steps you'll set up an agent that answers every call, books visits straight into ${esc(S.p.ehr)}, keeps your ModRepo growing and hands urgent eye symptoms to your team right away. We've preselected what works for ophthalmology practices, so most of setup is a quick review.</p>
 <div class="cta"><button class="btn p lg" data-start>${S.done.some(Boolean)||S.step>0?'Continue setup':'Start setup'}</button><span>About 25 minutes · Saved as you go</span></div></div>
 <div class="chart"><h2>Calls reaching the front desk each week</h2><p class="sub" style="margin:0">Ophthalmology practices on ModVoice, median of the network</p>
-<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><div class="big">−87%</div><span style="color:var(--mute);font-size:14px">${WK[0].toLocaleString()} → ${WK[WK.length-1]} calls by week 12</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px"><div class="big">−87%</div><span style="color:var(--mute);font-size:14px">${WK[0].toLocaleString()} → ${WK[WK.length-1]} calls by week 12</span></div>
 <div class="wkc" role="img" aria-label="Weekly front-desk calls fall from ${WK[0]} before go-live to ${WK[WK.length-1]} by week 12">${WK.map(v=>`<i style="height:${v/max*100}%"></i>`).join('')}</div><div class="wkl"><span>Before</span><span>Week 4</span><span>Week 8</span><span>Week 12</span></div></div></section>
 <div class="stats"><div class="card"><b>87%</b><span>fewer calls reaching the front desk</span></div><div class="card"><b>31%</b><span>fewer no-shows with reminders</span></div><div class="card"><b>140 hrs</b><span>of staff time back each week</span></div><div class="card"><b>24/7</b><span>every call answered, in the caller’s language</span></div></div>
 <section class="sec"><h2>How it works</h2><p class="sub" style="margin:0">Three parts, all in this workflow.</p><div class="how">
@@ -480,10 +514,10 @@ const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section clas
 <div class="card go2"><h2>Ready when you are</h2><p>Start with your specialty. You can leave and come back at any point.</p><button class="btn lg" data-start>${S.done.some(Boolean)||S.step>0?'Continue setup':'Start setup'}</button></div></div>
 <p class="note" style="margin-top:0">Network figures are illustrative sample data for this prototype.</p></div>`};
 const render=()=>{
-$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro?'on':''}" ${S.intro?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
+$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro?'on':''}" ${S.intro?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${SHORT[k]}</button></li>`}).join('');
 const pct=S.intro?'3%':((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;
 const nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100);$('ovb').style.width=op+'%';$('mobbar').style.width=op+'%';$('ovt').textContent=`${nd} of ${STEPS.length}`;$('ovbar').setAttribute('aria-valuenow',op);
-$('prog').textContent=S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.intro?'Welcome':STEPS[S.step];$('mobp').textContent=(S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
+$('prog').textContent=S.intro?'About 25 minutes':`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.intro?'Welcome':STEPS[S.step];$('mobp').textContent=(S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
 const rs=$('rail').scrollTop;$('view').innerHTML=S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;drawCP();
 const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
@@ -496,6 +530,43 @@ const V=key==='greet'?vo():VOICES.find(v=>v.id===key),txt=key==='greet'?S.v.gree
 const u=new SpeechSynthesisUtterance(txt),en=ss.getVoices().filter(x=>/^en/i.test(x.lang)),m=/\bmale\b|daniel|alex|fred|david|mark|guy|tom|rishi|aaron|arthur|oliver/i;
 let pool=en.filter(x=>V.g==='m'?m.test(x.name):!m.test(x.name));if(!pool.length)pool=en;if(pool.length)u.voice=pool[VOICES.indexOf(V)%pool.length];
 u.pitch=V.pitch;u.rate=V.rate*(S.v.pace==='slow'?.88:1);u.onend=u.onerror=()=>{if(saying===key){saying=null;sayUI()}};saying=key;sayUI();ss.speak(u)};
+const CQ=['I need a diabetic eye exam','Are my glasses ready?','I need a refill of my drops','Question about my LASIK recovery','What are your hours?','I see a curtain over my eye','Hola, necesito una cita'];
+const chat={msgs:[],pend:null,lang:'en',open:false};
+const cdraw=(typing)=>{const L=$('chatlog');L.innerHTML=chat.msgs.map(m=>`<div class="cm ${m.w==='u'?'u':m.w==='s'?'sys':''}">${esc(m.t)}</div>`).join('')+(typing?'<div class="cm typing">•••</div>':'');L.scrollTop=L.scrollHeight};
+const slotTxt=es=>es?'el martes a las 9:40 am o el jueves a las 2:15 pm':'Tuesday at 9:40 am or Thursday at 2:15 pm';
+const reply=raw=>{const q=raw.toLowerCase(),out=[],sys=t=>out.push(['s',t]),a=t=>out.push(['a',t]);
+const es=/\b(hola|cita|necesito|quiero|gracias|ojos|lentes|ayuda|por favor|buenos)\b/.test(q);
+if(es&&chat.lang!=='es'){chat.lang='es';sys('Advanced Language Detection: Spanish')}else if(!es&&chat.lang==='es'&&/\b(hi|hello|my|the|need|want|please|what|are)\b/.test(q)){chat.lang='en';sys('Advanced Language Detection: English')}
+const E=chat.lang==='es',xf=({tech:'our triage technician',md:'the physician on duty',desk:'our front desk team'})[S.tr.xfer],team=t=>a(E?'Le comunico con nuestro equipo, que puede ayudarle con eso.':`Let me connect you with ${t}, who can help with that.`);
+if(/chemical|bleach|splash|penetrat|stabbed|metal in/.test(q)){a(E?'Esto puede ser una emergencia. Llame al 911 o vaya a la sala de emergencias más cercana ahora mismo. Estoy avisando a nuestro equipo.':'This could be an emergency. Please call 911 or go to the nearest emergency room right now. I’m alerting our team as well.');sys('911 safeguard triggered');chat.pend=null;return out}
+const flagWords={'Sudden vision loss':/(lost|losing|sudden).*(vision|sight)|can.?t see|went blind/,'New flashes or floaters':/flash|floater/,'Curtain or shadow over vision':/curtain|shadow|cortina|sombra/,'Eye injury or trauma':/injur|hit (in|my) (the )?eye|trauma/,'Severe eye pain after surgery':/(severe|bad|terrible|worst).*pain|pain.*(severe|after surgery)/,'Sudden double vision':/double vision|seeing double/};
+const hit=S.tr.flags.find(f=>flagWords[f]&&flagWords[f].test(q))||S.tr.flags.find(f=>!flagWords[f]&&q.includes(f.toLowerCase()));
+if(hit){a(E?'Eso puede ser grave y quiero que hable con alguien de inmediato. Le estoy transfiriendo ahora. Por favor, no cuelgue.':`That can be serious, and I want you to speak with someone right away. I’m connecting you to ${xf} now. Please stay on the line.`);sys(`Red flag: ${hit} → warm transfer`);chat.pend=null;return out}
+if(chat.pend==='slot'){const t=/tue|martes|9:40|first|primer|\b1\b/.test(q),th=/thu|jueves|2:15|second|segund|\b2\b/.test(q);if(t||th){const d=t?(E?'el martes a las 9:40 am':'Tuesday at 9:40 am'):(E?'el jueves a las 2:15 pm':'Thursday at 2:15 pm');a(E?`Listo, su cita es ${d} con la Dra. Patel. Le dilataremos los ojos, así que traiga a alguien que maneje. Le enviaré un recordatorio por texto.`:`You’re booked for ${d} with Dr. Patel.${chat.dil?' Your eyes will be dilated, so please bring a driver.':''} I’ll text you a reminder${S.sc.remind?' the day before':''}.`);sys(`Booked in ${S.p.ehr}`);chat.pend=null;return out}}
+if(chat.pend==='resched'){if(/cancel/.test(q)){a(`Your Thursday appointment is cancelled.${S.sc.waitlist?' I’ve offered the slot to the next patient on the waitlist.':''} Would you like to book a new time?`);chat.pend=null;return out}if(/move|resched|change|another/.test(q)){a(`I can move it to ${slotTxt(false)}. Which works better?`);chat.pend='slot';return out}}
+if(/\b(human|person|someone|representative|operator|staff|agent)\b/.test(q)&&!/agent is/.test(q)){team('our front desk team');return out}
+const ty=[[/diabet/,'Diabetic eye exam'],[/contact/,'Contact lens fitting'],[/glaucoma/,'Glaucoma follow-up'],[/dry eye/,'Dry eye evaluation'],[/child|kid|son|daughter|pediatric/,'Pediatric eye exam'],[/cataract/,'Cataract surgery consult'],[/lasik|refractive/,'LASIK / refractive consult'],[/retina|injection/,'Retina injection visit']];
+if(/resched|cancel|move my|change my/.test(q)){if(!S.on.resched){team('our scheduling team');return out}a('I found your appointment on Thursday, December 10 at 2:15 pm with Dr. Patel. Would you like to move it or cancel it?');chat.pend='resched';return out}
+if(/book|appointment|schedule|exam|check.?up|cita|consult|see (a|the) doctor/.test(q)&&!/lasik recovery|after (my )?(surgery|lasik)/.test(q)){if(!S.on.sched){team('our scheduling team');return out}
+const f=ty.find(([r])=>r.test(q)),name=f?f[1]:'Comprehensive eye exam',ap=S.sc.appts.find(x=>x.n===name);chat.dil=/Comprehensive|Diabetic|Pediatric|Retina/.test(name);
+if(ap&&ap.m==='off'){a(`${name}s aren’t booked by phone. I’ll ask our team to call you back today.`);return out}
+if(ap&&ap.m==='staff'){a(`I’ll send your ${name.toLowerCase()} request to our scheduling team for review, and they’ll call you back today with a time.`);sys('Held for staff review');return out}
+a(E?`Con gusto. Tengo ${slotTxt(true)} para su examen. ¿Cuál le queda mejor?`:`I can help with a ${name.toLowerCase()}. I have ${slotTxt(false)}. Which works better?`);chat.pend='slot';return out}
+if(/glasses|lens|contacts|order|frames|lentes/.test(q)){if(!S.on.optical){team('our optical team');return out}a(S.ig.pm?'I found your order. Your progressive lenses arrived yesterday and are ready at the optical shop. Would you like me to text you the address?':'I can see you have an order in progress. Our optical team will text you when it’s ready for pickup.');return out}
+if(/refill|drops|prescription|pharmacy|latanoprost|medication/.test(q)){if(!S.on.refill){team('our clinical team');return out}a(cov('refill')>=UCOK?'I can send that refill request. Which pharmacy should it go to: the CVS on Main Street you used last time, or a different one?':'I’ve noted your refill request and sent it to our clinical team. They’ll confirm the pharmacy and approve it, usually the same day.');return out}
+if(/lasik|surgery|post.?op|cataract|shield|recovery/.test(q)){if(!S.on.postop){team('our surgical team');return out}if(/lasik/.test(q)&&cov('postop')<UCOK){a('I don’t have approved LASIK recovery instructions yet, so let me connect you with our surgical team.');sys('Gap: LASIK post-op not trained → add it in ModRepo');return out}a('Per your post-op instructions, use your drops exactly as listed on your sheet and wear the eye shield while sleeping for the first week. Is there anything else about your recovery I can help with?');return out}
+if(/hour|open|close|address|where|direction|parking|location/.test(q)){if(!S.on.faq){team('our front desk team');return out}a(`We’re open ${S.p.hours}, with ${S.p.locs} locations. Would you like me to text you directions to the nearest one?`);return out}
+if(/bill|balance|insurance|cost|pay|copay|vsp|eyemed/.test(q)){if(!S.on.billing){team('our billing team');return out}a('Your current balance is $45 from your last visit. I can text you a secure payment link, or explain your vision and medical coverage.');return out}
+if(/record|referral|letter/.test(q)){if(!S.on.records){team('our records team');return out}a('I can request that. I’ll text you a records release form to sign, and we’ll send the records within 2 business days.');return out}
+if(/thank|gracias/.test(q)){a(E?'¡Con gusto! ¿Hay algo más en que pueda ayudarle?':'You’re welcome! Is there anything else I can help with?');return out}
+if(/^(hi|hello|hey|hola|good (morning|afternoon))\b/.test(q)){a(E?`¡Hola! Habla ${S.v.agent} de ${S.p.name}. ¿En qué le puedo ayudar?`:`Hi! This is ${S.v.agent}. How can I help you today?`);return out}
+a(E?'Puedo ayudarle con citas, lentes, recetas o preguntas generales. ¿Qué necesita?':'I can help with appointments, glasses and contacts, refills, post-op questions or our hours. Or I can connect you with our team. What do you need?');return out};
+const csend=txt=>{txt=txt.trim();if(!txt)return;chat.msgs.push({w:'u',t:txt});cdraw(true);const r=reply(txt);setTimeout(()=>{r.forEach(([w,t])=>chat.msgs.push({w,t}));cdraw(false)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:650)};
+const copen=o=>{chat.open=o;$('chat').hidden=!o;$('chatfab').setAttribute('aria-expanded',o);if(o){$('chatname').textContent=S.v.agent;$('chatav').textContent=(S.v.agent||'A')[0];if(!chat.msgs.length)chat.msgs.push({w:'a',t:S.v.greet});$('chatq').innerHTML=CQ.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('');cdraw(false);$('chatin').focus()}else $('chatfab').focus()};
+$('chatfab').addEventListener('click',()=>copen(true));$('chatx').addEventListener('click',()=>copen(false));
+$('chat').addEventListener('keydown',e=>{if(e.key==='Escape')copen(false)});
+$('chatf').addEventListener('submit',e=>{e.preventDefault();const v=$('chatin').value;$('chatin').value='';csend(v)});
+$('chatq').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.stopPropagation();csend(b.dataset.q)}});
 let tt;const toast=(m,undo)=>{document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`<span></span>${undo?'<button>Undo</button>':''}`;d.firstChild.textContent=m;if(undo)d.querySelector('button').onclick=()=>{undo();d.remove()};document.body.appendChild(d);tt=setTimeout(()=>d.remove(),5000)};
 const go=k=>{stopSay();S.intro=0;S.step=Math.max(0,Math.min(STEPS.length-1,k));render();setY(0);const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 const reset=k=>{if(k==1)S.p.route='location';if(k==2)Object.assign(S.v,{voice:'warm',pace:'slow'});if(k==3)INTENTS.forEach(i=>S.on[i.id]=!!i.rec);if(k==4)Object.assign(S.sc,{direct:1,waitlist:1,remind:1,newpt:1,window:'90',appts:APPTS.map(a=>({...a}))});if(k==5)Object.assign(S.tr,{flags:[...REDFLAGS],xfer:'tech',after:'oncall'});if(k==6)Object.assign(S.ig,{ehrw:1,pm:1,elig:1,sms:1});render()};
@@ -522,7 +593,7 @@ if(t.name==='route')S.p.route=t.value;else if(t.name==='voice')S.v.voice=t.value
 else if(a==='in')S.on[b]=t.checked;else if(a==='lang')S.v.lang[b]=t.checked?1:0;else if(a==='sc')S.sc[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ig')S.ig[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ap')S.sc.appts[+b].m=t.value;else if(a==='p'&&b==='ehr')S.p.ehr=t.value;else if(a==='as'){const x=S.assets.find(z=>z.id==b);if(x)x.l=t.value}else if(a==='up'){if(b!=='file')S.up[b]=t.value;return}else return;
 const sy=getY();render();setY(sy);const el=document.getElementById(id)||document.querySelector(`[name="${t.name}"][value="${t.value}"]`);el?.focus({preventScroll:true})});
 document.addEventListener('input',e=>{const t=e.target,[a,b]=(t.id||'').split('.');if(a==='al'){S.al.q=t.value;$('alist').innerHTML=assetList();return}if(a==='p'&&b!=='ehr')S.p[b]=t.value;else if(a==='v')S.v[b]=t.value;else return;$('rail').innerHTML=rail();
-const n=document.querySelector('.cust b');if(n&&b==='name')n.textContent=t.value});
+const n=document.querySelector('.cust');if(n&&b==='name')n.textContent=t.value});
 render();
 }
 </script>

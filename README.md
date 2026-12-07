@@ -28,6 +28,10 @@ Each setup step has a recommendation note ("73% of ophthalmologists in our netwo
 - Any step can be opened at any time from the sidebar. A step gets its checkmark only when the user presses **Confirm**, and the overall setup progress bar sits next to *Autosaved*.
 - **Review & launch** includes a playable sample call (glasses order, booking an exam, urgent symptom) that follows the user's settings.
 
+## Test chat
+
+A chat button in the bottom-right corner of every page opens a text chat with the agent. Its replies follow the user's current settings: call types on or off, how each visit type is booked, red-flag symptoms and transfer target, the 911 safeguard, ModRepo training gaps and Advanced Language Detection (try writing in Spanish). Suggested messages sit above the input.
+
 ## Sample data
 
 Network statistics, projections, practice details and 555 phone numbers are placeholders for the demo.
