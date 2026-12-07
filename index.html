@@ -277,6 +277,35 @@ input[type=date],input[type=time]{font-size:16px;padding:10px 12px;border-radius
 .ln.a b{color:var(--leafd)}
 .ev{font-size:12px;font-weight:600;color:var(--teald);background:var(--tealt);border-radius:999px;padding:3px 10px;align-self:flex-start;margin:2px 0 2px 60px}
 .cfm{width:min(460px,100%)}
+.demo{font-size:12px;font-weight:600;color:var(--amberd);background:var(--ambt);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px;margin-top:12px}
+.conn{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.conn.on{border-color:var(--tintb);background:var(--tint)}
+.clogo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.cinf b{display:block;font-size:15px}
+.cinf span{font-size:13px;color:var(--mute);line-height:1.35;display:block}
+.conn.on .cinf span{color:var(--teald);font-weight:600}
+.cact{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.srcb{color:var(--leafd);font-weight:600}
+.cnbox{width:min(560px,100%)}
+.cnbox:focus{outline:none}
+.mh .clogo{margin-top:2px}
+.perm{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.perm li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45;color:var(--mute)}
+.perm li svg{color:var(--teal);margin-top:2px}
+.perm b{display:block;color:var(--ink)}
+.cnwait{place-items:center;text-align:center;padding:48px 20px;gap:8px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--tint);border-top-color:var(--leaf);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.flist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fr{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.fr:first-child{border-top:0}
+.fr input{width:18px;height:18px;accent-color:var(--leaf);margin:0}
+.fr.dis{cursor:default}
+.fr.dis .fn b{color:var(--mute)}
+.fn b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.fn small{display:block;font-size:13px;color:var(--mute)}
 .cfmb{padding:24px 24px 8px}
 .cfmb h2{margin:12px 0 6px}
 .cfmb p{margin:0 0 8px;font-size:16px;line-height:1.5}
@@ -493,7 +522,7 @@ sc:{direct:1,waitlist:1,remind:1,window:'90',newpt:1,appts:APPTS.map(a=>({...a})
 tr:{flags:[...REDFLAGS],xfer:'tech',after:'oncall',e911:1},
 ig:{ehrw:1,pm:1,elig:1,sms:1,phone:'Existing carrier (call forwarding)'},
 assets:[],al:{f:'All',q:''},up:{l:'Clinical script',uc:'postop'},
-mon:0,mf:{day:-1,f:'All',q:''},rev:{},gl:null};
+mon:0,mf:{day:-1,f:'All',q:''},rev:{},gl:null,cn:{}};
 const INS={
 0:'Our ophthalmology template is pre-tuned for eye care call patterns: <b>9 call types and 9 visit types</b> are configured for you in the next steps.',
 1:'<b>81% of ophthalmology practices</b> in our network route calls by location so patients reach the right clinic and optical shop, <b>cutting transfers by 64%</b>.',
@@ -531,13 +560,13 @@ const iname=id=>INTENTS.find(i=>i.id===id).n;
 const cov=id=>Math.min(100,S.assets.filter(a=>!a.busy).reduce((t,a)=>t+(a.pts[id]||0),0));
 const ready=()=>{const on=INTENTS.filter(i=>S.on[i.id]);const w=on.reduce((t,i)=>t+i.share,0)||1;const pct=Math.round(on.reduce((t,i)=>t+i.share*cov(i.id),0)/w);return{pct,ok:pct>=NEED,on,gaps:on.filter(i=>cov(i.id)<UCOK)}};
 const meter=r=>`<div class="meter ${r.ok?'ok':''}" role="progressbar" aria-valuenow="${r.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Training readiness"><i style="width:${r.pct}%"></i><b style="left:${NEED}%"></b></div><div class="mlab"><span style="left:${NEED}%">Deploy at ${NEED}%</span></div>`;
-const addAsset=(n,l,uc,calls)=>{const a={id:++aid,n,l,d:todayS(),calls:calls||0,pts:{[uc]:l==='Call recordings'?45:40},busy:1,sum:''};S.assets.unshift(a);a.sum=`Adds training for ${iname(uc).toLowerCase()}. `+SUMT[l](iname(uc).toLowerCase());setTimeout(()=>{a.busy=0;keep()},1500);keep()};
+const addAsset=(n,l,uc,calls,src)=>{const a={id:++aid,n,l,src,d:todayS(),calls:calls||0,pts:{[uc]:l==='Call recordings'?45:40},busy:1,sum:''};S.assets.unshift(a);a.sum=`Adds training for ${iname(uc).toLowerCase()}. `+SUMT[l](iname(uc).toLowerCase());setTimeout(()=>{a.busy=0;keep()},1500);keep()};
 const wide=()=>matchMedia('(min-width:1101px)').matches;
 const getY=()=>wide()?$('center').scrollTop:window.scrollY;
 const setY=y=>{if(wide())$('center').scrollTop=y;else window.scrollTo({top:y})};
 const keep=()=>{const sy=getY();render();setY(sy)};
 const assetList=()=>{const q=S.al.q.trim().toLowerCase();const list=S.assets.filter(a=>(S.al.f==='All'||a.l===S.al.f)&&(!q||(a.n+' '+a.sum).toLowerCase().includes(q)));
-return list.length?list.map(a=>`<div class="asset"><span class="fi">${fic(a.l)}</span><div><h3>${esc(a.n)}</h3><div class="meta"><select id="as.${a.id}" aria-label="Label for ${esc(a.n)}">${LABELS.map(l=>`<option ${l===a.l?'selected':''}>${l}</option>`).join('')}</select><span>Uploaded ${fdate(a.d)}</span>${a.calls?`<span>${a.calls} calls</span>`:''}${Object.keys(a.pts).map(k=>`<span class="utag">${esc(iname(k))}</span>`).join('')}</div></div><div class="acts"><button class="btn sm gh" data-rmasset="${a.id}" aria-label="Remove ${esc(a.n)}">Remove</button></div>
+return list.length?list.map(a=>`<div class="asset"><span class="fi">${fic(a.l)}</span><div><h3>${esc(a.n)}</h3><div class="meta"><select id="as.${a.id}" aria-label="Label for ${esc(a.n)}">${LABELS.map(l=>`<option ${l===a.l?'selected':''}>${l}</option>`).join('')}</select><span>${a.src?'Imported':'Uploaded'} ${fdate(a.d)}</span>${a.src?`<span class="srcb">From ${esc(a.src)}</span>`:''}${a.calls?`<span>${a.calls} calls</span>`:''}${Object.keys(a.pts).map(k=>`<span class="utag">${esc(iname(k))}</span>`).join('')}</div></div><div class="acts"><button class="btn sm gh" data-rmasset="${a.id}" aria-label="Remove ${esc(a.n)}">Remove</button></div>
 <div class="aisum ${a.busy?'busy':''}"><b>${ic.spark.replace('width="22" height="22"','width="16" height="16"')}${a.busy?'Analyzing asset…':'AI summary'}</b>${a.busy?'Reading the file, de-identifying patient details and mapping it to use cases.':esc(a.sum)}</div></div>`).join(''):`<div class="empty">No assets match this filter.</div>`};
 const stat=()=>{let res=0;const rows=INTENTS.map(i=>{let r=i.rate;if(i.id==='sched'||i.id==='resched'){if(!S.sc.direct)r*=.55;if(!S.ig.ehrw)r*=.6}if(i.id==='billing'&&!S.ig.elig)r*=.7;const on=S.on[i.id];const v=on?i.share*r:0;res+=v;return{...i,onv:on,pct:Math.round(i.share*r)}});const calls=Math.round(WEEKLY*res/100);return{pct:Math.round(res),calls,hrs:Math.round(calls*4.5/60),rows}};
 const insight=(k,applyFn)=>INS[k]?`<div class="ins">${ic.spark}<p>${INS[k]}</p>${applyFn?`<button class="btn sm gh act" data-apply="${k}">Reset to recommended</button>`:''}</div>`:'';
@@ -598,6 +627,9 @@ ${insight(7)}<div class="card"><div class="rhead"><h2>Training readiness</h2><sp
 ${meter(r)}<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><div><b>${S.assets.length}</b><span>assets</span></div><div><b>${calls.toLocaleString()}</b><span>recorded calls</span></div><div><b>${last>'0'?fdate(last):'None'}</b><span>last upload</span></div></div></div>
 <div class="card"><h2>Training by use case</h2><p class="sub">Use cases are fully trained at ${UCOK}%. Only call types you turned on count toward readiness.</p>
 ${INTENTS.map(i=>{const on=S.on[i.id],c=cov(i.id),ok=c>=UCOK;return`<div class="uc ${!on?'off':ok?'':'need'}"><b style="font-size:15px">${i.n}</b><span class="status ${!on?'st-off':ok?'st-ok':'st-need'}">${!on?'Off':ok?'Trained':'Needs more'}</span><span class="pc">${on?c+'%':'–'}</span>${on?`<div class="tr"><i style="width:${c}%"></i></div>`:''}${on&&!ok?`<div class="gap"><p>${GAPS[i.id]}</p><button class="btn sm" data-upfor="${i.id}">Upload</button><button class="btn sm gh" data-sugg="${i.id}">Add example asset</button></div>`:''}</div>`}).join('')}</div>
+<div class="card" id="cloud"><div class="rhead"><h2>Bring files from your cloud storage</h2><span class="demo">Demo only</span></div><p class="sub">Connect the storage your practice already uses and pick the scripts, policies and call recordings to bring into ModRepo. Access is read-only and patient details are removed before training.</p>
+<div class="cgrid">${CONNS.map(c=>{const k=S.cn[c.id];return`<div class="conn ${k?'on':''}"><span class="clogo" style="background:${c.c}" aria-hidden="true">${CLOUD}</span><div class="cinf"><b>${c.n}</b><span>${k?`Connected · ${k.n} file${k.n===1?'':'s'} imported${k.sync?' · syncing':''}`:c.d}</span></div><div class="cact">${k?`<button class="btn sm" data-cnb="${c.id}">Browse files</button><button class="btn sm gh" data-cnx="${c.id}" aria-label="Disconnect ${c.n}">Disconnect</button>`:`<button class="btn sm" data-cn="${c.id}">Connect</button>`}</div></div>`}).join('')}</div>
+<p class="note" style="margin-top:10px">Prototype: connections and files are simulated. No account is accessed.</p></div>
 <div class="card" id="library"><h2>Your ModRepo</h2><p class="sub">Add, relabel or remove assets at any time. The agent retrains within a few minutes of each change.</p>
 <form class="upl" id="upform"><label class="f" style="grid-column:1/-1">File<input type="file" id="up.file"></label><label class="f">Label<select id="up.l">${LABELS.map(l=>`<option ${l===S.up.l?'selected':''}>${l}</option>`).join('')}</select></label><label class="f">Use case<select id="up.uc">${INTENTS.filter(i=>S.on[i.id]).map(i=>`<option value="${i.id}" ${i.id===S.up.uc?'selected':''}>${i.n}</option>`).join('')}</select></label><button class="btn p">Upload</button><p id="upmsg" style="grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)">Audio, PDF, Word, Excel or text. Patient details are removed before training.</p></form>
 <div class="fbar">${['All',...LABELS].map(l=>{const n=l==='All'?S.assets.length:S.assets.filter(a=>a.l===l).length;return`<button class="fchip" data-filt="${l}" aria-pressed="${S.al.f===l}">${l} ${n}</button>`}).join('')}<input type="text" id="al.q" placeholder="Search assets and summaries" aria-label="Search assets" value="${esc(S.al.q)}"></div>
@@ -746,7 +778,33 @@ const askOverride=()=>{cfmRet=document.activeElement;const r=ready(),m=document.
 m.innerHTML=`<div class="mbox cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfmt" aria-describedby="cfmd"><div class="cfmb"><div class="cfmi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></svg></div><h2 id="cfmt">Are you sure you want to proceed?</h2><p id="cfmd">Your agent needs more foundational training before it is taking live calls with patients.</p><p class="cfms">Training readiness is <b>${r.pct}%</b> against the ${NEED}% needed to deploy.</p></div><div class="mf cfmf"><button class="btn" data-ovr="0">Cancel</button><button class="btn p warnb" data-ovr="1">Override</button></div></div>`;
 m.addEventListener('click',e=>{if(e.target===m)closeCfm()});m.addEventListener('keydown',e=>{if(e.key==='Tab'){const f=[...m.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 document.body.appendChild(m);m.querySelector('[data-ovr="0"]').focus()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cfm'))closeCfm();else if($('modal'))closeCall()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cnm'))closeCn();else if($('cfm'))closeCfm();else if($('modal'))closeCall()}});
+const CLOUD='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg>';
+const CONNS=[
+{id:'gdrive',n:'Google Drive',c:'#1f8a4c',d:'Docs, Sheets, PDFs and audio',dir:'Shafer Vision › Front desk',f:[['Front desk phone scripts 2026.docx','SOP','sched'],['New patient intake checklist.pdf','SOP','sched'],['Optical lab turnaround times.xlsx','FAQ','optical'],['Holiday hours 2026.pdf','FAQ','faq'],['Staff party sign-up.xlsx']]},
+{id:'onedrive',n:'Microsoft OneDrive',c:'#1d6fc2',d:'Personal and team files from Microsoft 365',dir:'Documents › Clinical',f:[['Cataract post-op instructions v3.docx','Clinical script','postop'],['LASIK post-op FAQ.pdf','Clinical script','postop'],['Glaucoma drop refill protocol.docx','Policy','refill'],['Retina injection prep sheet.pdf','Clinical script','confirm'],['Budget FY27.xlsx']]},
+{id:'sharepoint',n:'SharePoint',c:'#0f7b78',d:'Practice intranet sites and document libraries',dir:'Operations › Policies',f:[['Scheduling templates by provider.xlsx','Scheduling template','sched'],['Cancellation and no-show policy.pdf','Policy','resched'],['Records release procedure.docx','SOP','records'],['HR handbook.pdf']]},
+{id:'dropbox',n:'Dropbox',c:'#2b5fd9',d:'Shared folders, including call recordings',dir:'Call recordings › 2026',f:[['Front desk calls, October (212 calls).zip','Call recordings','sched',212],['Reschedule requests (96 calls).zip','Call recordings','resched',96],['Optical status calls (64 calls).zip','Call recordings','optical',64],['Post-op nurse line (41 calls).zip','Call recordings','postop',41]]},
+{id:'box',n:'Box',c:'#3b6fe0',d:'Secure content cloud with HIPAA support',dir:'Shafer Vision › Billing',f:[['Patient statement explainer.pdf','FAQ','billing'],['Payment plan policy.docx','Policy','billing'],['Vendor contracts 2026.pdf']]},
+{id:'egnyte',n:'Egnyte',c:'#5a4fcf',d:'Hybrid file storage common in healthcare',dir:'Clinic shared › Referrals',f:[['Referral intake workflow.pdf','SOP','records'],['Referring doctor letter templates.docx','Scheduling template','records'],['Fax cover sheets.docx']]}];
+let CN=null;
+const cnFiles=c=>c.f.map(([n,l,uc,calls],i)=>({i,n,l,uc,calls,done:S.assets.some(a=>a.n===n)}));
+const drawCn=()=>{const m=$('cnm');if(!m||!CN)return;const c=CONNS.find(x=>x.id===CN.id),F=cnFiles(c);let h;
+if(CN.st==='consent')h=`<div class="mh"><span class="clogo" style="background:${c.c}" aria-hidden="true">${CLOUD}</span><div><h2 id="cnt">Connect ${c.n}</h2><p class="sub" style="margin:0">ModRepo is asking for access</p></div><button class="mx" data-cnclose aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mbody"><ul class="perm">${[['Read-only','ModRepo can view the folders you choose. It can’t edit or delete anything in '+c.n+'.'],['You pick the files','Nothing is imported until you select it.'],['De-identified','Patient details are removed before any file is used for training.'],['Disconnect anytime','Files you already imported stay in your ModRepo.']].map(([b,x])=>`<li>${ic.check}<span><b>${b}</b>${x}</span></li>`).join('')}</ul><p class="note">Demo only: no ${c.n} sign-in happens and no account is accessed.</p></div>
+<div class="mf cfmf"><button class="btn" data-cnclose>Cancel</button><button class="btn p" data-cnok>Continue to ${c.n}</button></div>`;
+else if(CN.st==='wait')h=`<div class="mbody cnwait" role="status"><span class="spin" aria-hidden="true"></span><b>Connecting to ${c.n}…</b><span class="sub">Signing in and reading your folders</span></div>`;
+else{const sel=F.filter(f=>CN.sel[f.i]&&!f.done&&f.l);h=`<div class="mh"><span class="clogo" style="background:${c.c}" aria-hidden="true">${CLOUD}</span><div><h2 id="cnt">Choose files from ${c.n}</h2><p class="sub" style="margin:0">${esc(c.dir)}</p></div><button class="mx" data-cnclose aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mbody"><div class="msum"><b>${ic.spark.replace('width="22" height="22"','width="16" height="16"')} AI recommendations</b><p>Files that will help train ${esc(S.v.agent)} are preselected, with a suggested label and use case.</p></div>
+<div class="flist">${F.map(f=>`<label class="fr ${f.done||!f.l?'dis':''}"><input type="checkbox" data-ck="${f.i}" ${f.done?'checked disabled':!f.l?'disabled':CN.sel[f.i]?'checked':''}><span class="fn"><b>${esc(f.n)}</b><small>${f.done?'Already in your ModRepo':!f.l?'Not useful for training':`${f.l} · ${esc(iname(f.uc))}${S.on[f.uc]?'':' (call type off)'}`}</small></span></label>`).join('')}</div>
+<div class="row" style="border:0;padding:0"><div class="t"><b>Keep this folder in sync</b><span>New files added in ${c.n} show up for review automatically</span></div>${sw('cn.sync',CN.sync)}</div></div>
+<div class="mf cfmf"><button class="btn" data-cnclose>Cancel</button><button class="btn p" data-cnimp ${sel.length?'':'disabled'}>Import ${sel.length} file${sel.length===1?'':'s'}</button></div>`}
+m.querySelector('.mbox').innerHTML=h;(m.querySelector('[data-cnok],[data-cnimp]:not([disabled]),[data-cnclose]')||m.querySelector('.mbox')).focus()};
+const closeCn=()=>{if(!$('cnm'))return;$('cnm').remove();const r=CN&&CN.ret;CN=null;r?.focus()};
+const openCn=(id,st)=>{const c=CONNS.find(x=>x.id===id);if(!c)return;closeCn();const sel={};cnFiles(c).forEach(f=>{if(f.l&&!f.done)sel[f.i]=1});CN={id,st,sel,sync:S.cn[id]?S.cn[id].sync:1,ret:document.activeElement};
+const m=document.createElement('div');m.className='mback';m.id='cnm';m.innerHTML=`<div class="mbox cnbox" role="dialog" aria-modal="true" aria-labelledby="cnt" tabindex="-1"></div>`;m.addEventListener('click',e=>{if(e.target===m)closeCn()});
+m.addEventListener('change',e=>{const t=e.target;if(t.dataset.ck!==undefined){CN.sel[t.dataset.ck]=t.checked?1:0;const b=m.querySelector('[data-cnimp]'),n=Object.entries(CN.sel).filter(([i,v])=>v&&!cnFiles(c)[i].done).length;b.textContent=`Import ${n} file${n===1?'':'s'}`;b.disabled=!n}else if(t.id==='cn.sync')CN.sync=t.checked?1:0;e.stopPropagation()},true);
+document.body.appendChild(m);drawCn()};
 const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section class="hero"><div><span class="own"><i></i>Welcome to ModVoice</span>
 <h1 class="hh">Congratulations, ${esc(S.p.name)}. Your ModVoice agent is on its way.</h1>
 <p>In the next ${STEPS.length} steps you'll set up an agent that answers every call, books visits straight into ${esc(S.p.ehr)}, keeps your ModRepo growing and hands urgent eye symptoms to your team right away. We've preselected what works for ophthalmology practices, so most of setup is a quick review.</p>
@@ -825,6 +883,12 @@ if(t.dataset.intro){closeCall();S.intro=1;S.mon=0;render();setY(0);return}
 if(t.dataset.mon){closeCall();stopSay();S.mon=1;render();setY(0);return}
 if(t.dataset.listen!==undefined){openCall(t.dataset.listen);return}
 if(t.dataset.mclose!==undefined){closeCall();return}
+if(t.dataset.cn){openCn(t.dataset.cn,'consent');return}
+if(t.dataset.cnb){openCn(t.dataset.cnb,'pick');return}
+if(t.dataset.cnclose!==undefined){closeCn();return}
+if(t.dataset.cnok!==undefined){CN.st='wait';drawCn();const id=CN.id;setTimeout(()=>{if(CN&&CN.id===id){CN.st='pick';drawCn()}},1100);return}
+if(t.dataset.cnimp!==undefined){const c=CONNS.find(x=>x.id===CN.id),F=cnFiles(c).filter(f=>CN.sel[f.i]&&!f.done&&f.l);F.forEach(f=>addAsset(f.n,f.l,f.uc,f.calls,c.n));const k=S.cn[c.id]||{n:0};S.cn[c.id]={n:k.n+F.length,sync:CN.sync};closeCn();keep();toast(`Imported ${F.length} file${F.length===1?'':'s'} from ${c.n}. Training updates in a few minutes.`);return}
+if(t.dataset.cnx){const c=CONNS.find(x=>x.id===t.dataset.cnx),k=S.cn[c.id];delete S.cn[c.id];keep();toast(`${c.n} disconnected. Imported files stay in your ModRepo.`,()=>{S.cn[c.id]=k;keep()});return}
 if(t.dataset.ovr!==undefined){closeCfm();if(t.dataset.ovr==='1'){S.ovr=1;S.done[7]=1;go(8);toast('Override applied. ModRepo step confirmed.')}return}
 if(t.dataset.pl!==undefined){plPlay();return}
 if(t.dataset.seek!==undefined){const was=PL.on;plStop();PL.i=+t.dataset.seek;if(was)plPlay();else plDraw();return}
