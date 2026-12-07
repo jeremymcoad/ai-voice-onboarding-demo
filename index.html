@@ -3,52 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Fax Onboarding</title>
-<meta name="claude:search" content="A step-by-step onboarding wizard prototype for configuring an AI phone agent at a medical practice. The user picks a specialty, then reviews recommended settings for practice details, voice, call types, scheduling, urgent-symptom escalation and integrations before launching. Clean SaaS look with a deep green sidebar stepper, white cards, recommendation callouts and a live projected-impact panel.">
+<title>Voice AI Onboarding</title>
+<meta name="claude:search" content="A step-by-step onboarding wizard prototype for configuring an AI phone agent at a medical practice. The user picks a specialty, then reviews recommended settings for practice details, voice, call types, scheduling, urgent-symptom escalation and integrations before launching. An asset library lets the user upload labelled training files, read an AI summary of each, and track per-use-case training progress toward a deploy-ready bar. Soft lavender SaaS look with a light sidebar stepper, a white main panel with breadcrumb bar, purple accents, serif figures, recommendation callouts and a live projected-impact panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: calm, confident B2B healthcare onboarding
-   IDEA a guided setup checklist a customer-success lead walks a practice through
+/* VOICE work: calm, confident B2B healthcare onboarding, matched to the practice-automation app the customer already uses
+   IDEA the setup area of that app: light sidebar of sections, a white working panel with breadcrumb and account controls
    PICTURE the live wizard itself, with a projected-impact panel that moves as settings change
-   COLOUR white ground, deep evergreen #0f3b2c sidebar, fresh leaf #2f9e5b actions, lime-mint tint for recommendations
-   TYPE DM Sans throughout, weight contrast for hierarchy
-   LAYOUT laptop: green stepper left, form centre, impact rail right; 720px: rail drops below; phone: steps become a top progress strip */
+   COLOUR lavender gradient ground, white panels, violet #7462e8 primary, teal #14c8b4 and sky blue #4ea3e0 for data marks
+   TYPE Inter for interface, Source Serif 4 for headline figures
+   LAYOUT laptop: sidebar on the lavender ground, white panel holding form and impact rail; 1100px: rail drops below; phone: light top bar with progress */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f8f6,#0b1411);--card:light-dark(#ffffff,#121f1a);--ink:light-dark(#12201b,#e6efe9);--mute:light-dark(#5b6b64,#93a69d);
---line:light-dark(#e2e8e4,#223630);--side:light-dark(#0f3b2c,#0a2a1f);--leaf:light-dark(#2f9e5b,#4cc47c);--leafd:light-dark(#237a46,#6fd896);
---tint:light-dark(#eef8e6,#16301f);--tintb:light-dark(#cfe9b8,#2b5136);--lime:#c6f06b;--warn:light-dark(#b42318,#ff8a7a);--warnt:light-dark(#fdf0ee,#2d1614);--soft:light-dark(#f2f5f3,#17261f)}
+--bg:light-dark(#f1eefb,#100f1a);--grad:light-dark(linear-gradient(135deg,#f3f0fd 0%,#ebe7fb 45%,#f6eef7 100%),linear-gradient(135deg,#13121f,#16142a 60%,#1a1424));--panel:light-dark(#ffffff,#181726);--card:light-dark(#ffffff,#1e1d2e);--ink:light-dark(#1e1c2e,#ecebf6);--mute:light-dark(#6c6a80,#a3a1ba);
+--line:light-dark(#e6e3f1,#2d2b42);--side:light-dark(#7462e8,#9d91ff);--leaf:light-dark(#7462e8,#9d91ff);--leafd:light-dark(#5a48d2,#bab1ff);
+--tint:light-dark(#f2effe,#25213f);--tintb:light-dark(#ddd6fb,#3b3566);--lime:light-dark(#14c8b4,#2fd9c5);--teal:light-dark(#14c8b4,#2fd9c5);--tealt:light-dark(#dcf7f3,#123430);--teald:light-dark(#0b8a7c,#5ee6d4);--blue:light-dark(#4ea3e0,#6db6ee);--amber:light-dark(#e09412,#f0b23a);--amberd:light-dark(#8a5300,#f5c46a);--ambt:light-dark(#fff4dc,#2e2410);--warn:light-dark(#b42318,#ff8a7a);--warnt:light-dark(#fdf0ee,#2d1614);--soft:light-dark(#f7f6fd,#232236)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) var(--grad) fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 260px,var(--bg) 0)}
-aside.side{background:var(--side);color:#e8f3ec;padding:22px 18px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center}
-.cust{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;font-size:14px}
-.cust b{display:block;font-size:15px}
-.cust span{color:#a9c7b6}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+aside.side{color:var(--ink);padding:24px 14px 20px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap;padding:0 8px;color:var(--leafd);letter-spacing:-.01em}
+.mark{width:30px;height:30px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;flex:none}
+.cust{background:color-mix(in srgb,var(--panel) 65%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.cust b{display:block;font-size:14px}
+.cust span{color:var(--mute);font-size:13px}
+.slab{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em;padding:0 8px;margin-bottom:-10px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.steps button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:15px;color:#c3d9cc;min-height:44px}
-.steps button:hover:not([disabled]){background:rgba(255,255,255,.06)}
-.steps button:focus-visible{outline:2px solid var(--lime)}
-.steps button[disabled]{cursor:default;opacity:.55}
-.steps .n{width:26px;height:26px;border-radius:50%;border:1.5px solid #4f7a66;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
-.steps .on{background:rgba(198,240,107,.12);color:#fff;font-weight:600}
-.steps .on .n{background:var(--lime);border-color:var(--lime);color:#0f3b2c}
-.steps .done .n{background:#2f9e5b;border-color:#2f9e5b;color:#fff}
-.sidefoot{margin-top:auto;font-size:13px;color:#a9c7b6}
-.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--lime);transition:width .4s}
-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding:28px max(3vw,16px) 40px;align-content:start;max-width:1320px;width:100%}
-.top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.steps button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);min-height:42px}
+.steps button:hover:not([disabled]){background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.steps button:focus-visible{outline:2px solid var(--leaf)}
+.steps button[disabled]{cursor:default;opacity:.5}
+.steps .n{width:24px;height:24px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.steps .on{background:var(--panel);font-weight:600;box-shadow:0 1px 3px rgba(60,40,140,.08)}
+.steps .on .n{border-color:var(--leaf);color:var(--leafd)}
+.steps .done .n{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.sidefoot{margin-top:auto;font-size:13px;color:var(--mute);padding:0 8px}
+.bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--leaf) 18%,transparent);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--leaf);transition:width .4s}
+.wrap{margin:14px 14px 14px 0;background:var(--panel);border-radius:20px;box-shadow:0 10px 40px rgba(70,50,170,.08);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);align-self:start;min-height:calc(100% - 28px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px max(2.4vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+.crumb{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.crumb b{color:var(--ink);font-weight:500}
+.topr{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--leafd);display:grid;place-items:center;font-size:12px;font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:24px max(2.4vw,16px) 36px;align-content:start;max-width:1320px;width:100%}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;color:var(--ink)}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
-h1{font-size:clamp(28px,3.2vw,38px);line-height:1.08;letter-spacing:-.02em;margin:4px 0 6px;text-wrap:balance}
+h1{font-size:clamp(24px,2.4vw,30px);font-weight:600;line-height:1.15;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
 .lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(60,40,140,.04)}
 .stack-g{display:flex;flex-direction:column;gap:16px}
 .ins{display:flex;gap:14px;align-items:flex-start;background:var(--tint);border:1px solid var(--tintb);border-radius:14px;padding:14px 16px}
 .ins svg{flex:none;margin-top:2px}
@@ -65,7 +71,7 @@ h1{font-size:clamp(28px,3.2vw,38px);line-height:1.08;letter-spacing:-.02em;margi
 .spec b{font-size:15px}
 .spec small{font-size:13px;color:var(--mute)}
 .spec .tag{position:absolute;top:12px;right:12px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
-.spec[aria-pressed=true] .tag{background:var(--lime);color:#0f3b2c}
+.spec[aria-pressed=true] .tag{background:var(--tint);color:var(--leafd)}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .fields .w{grid-column:1/-1}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
@@ -109,20 +115,21 @@ h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
 .btn.gh{background:transparent;border-color:transparent;color:var(--leafd)}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:10px;border-bottom:1px solid var(--line);background:var(--soft)}
+tbody tr:nth-child(even){background:var(--soft)}
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 td select{min-height:38px;padding:6px 8px;font-size:15px}
 .scroll{overflow-x:auto}
 .rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:20px;align-self:start}
-.big{font-size:clamp(44px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--leafd)}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(42px,4.6vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--ink)}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .kv div{background:var(--soft);border-radius:10px;padding:10px 12px}
-.kv b{display:block;font-size:20px;white-space:nowrap}
+.kv b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:700;white-space:nowrap}
 .kv span{font-size:13px;color:var(--mute)}
 .mix{margin-top:14px;display:flex;flex-direction:column;gap:7px}
 .mix .l{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px}
 .mix .tr{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:3px}
-.mix .tr i{display:block;height:100%;background:var(--leaf);transition:width .35s}
+.mix .tr i{display:block;height:100%;background:var(--blue);transition:width .35s}
 .mix .off .tr i{background:light-dark(#c9d2cd,#3a4c44)}
 .mix .off{color:var(--mute)}
 .mix .v{text-align:right;font-variant-numeric:tabular-nums}
@@ -138,24 +145,70 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.meter{position:relative;height:14px;border-radius:8px;background:var(--soft);margin:12px 0 6px}
+.meter>i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--amber);transition:width .5s}
+.meter.ok>i{background:var(--teal)}
+.meter>b{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+.mlab{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.mlab span{position:absolute;transform:translateX(-100%);white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st-ok{background:var(--tealt);color:var(--teald)}
+.st-need{background:var(--ambt);color:var(--amberd)}
+.st-off{background:var(--soft);color:var(--mute)}
+.uc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.uc:first-of-type{border-top:0}
+.uc .pc{font-weight:700;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.uc .tr{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.uc .tr i{display:block;height:100%;background:var(--teal);transition:width .5s}
+.uc.need .tr i{background:var(--amber)}
+.uc.off{color:var(--mute)}
+.uc .gap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.uc .gap p{margin:0;flex:1 1 260px}
+.asset{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.asset .fi{width:44px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--leafd)}
+.asset h3{font-size:15px;margin:0;overflow-wrap:anywhere}
+.asset .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;align-items:center}
+.asset .meta select{min-height:30px;padding:2px 6px;font-size:13px;font-weight:600;border-radius:6px;width:auto}
+.asset .acts{display:flex;gap:4px;align-items:start}
+.utag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--leafd);white-space:nowrap}
+.aisum{grid-column:2/-1;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.aisum b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--leafd);margin-bottom:2px}
+.aisum.busy{color:var(--mute)}
+.aisum.busy b{color:var(--mute)}
+.upl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:14px;border:1.5px dashed var(--tintb);border-radius:12px;background:color-mix(in srgb,var(--tint) 45%,var(--card));margin-bottom:14px}
+.upl input[type=file]{font-size:14px;padding:9px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;width:100%}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.fbar input{flex:1 1 200px;width:auto}
+.fchip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.fchip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.fchip:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.empty{padding:24px 0;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
+.toast button{all:unset;cursor:pointer;font-weight:700;padding:8px 10px;color:light-dark(#c9c1ff,#5a48d2)}
+.blocked{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ambt);color:var(--amberd);border-radius:12px;padding:12px 14px;font-size:15px}
+.blocked p{margin:0;flex:1 1 240px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
 .mobsteps{display:none}
 @media(max-width:1100px){main{grid-template-columns:minmax(0,1fr)}.rail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
-@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr);background:var(--bg)}aside.side{display:none}.mobsteps{display:block;background:var(--side);color:#e8f3ec;padding:14px 16px}.mobsteps .brand{font-size:15px}.mobsteps p{margin:8px 0 0;font-size:14px;color:#c3d9cc}}
-@media(max-width:600px){.fields,.sumg{grid-template-columns:minmax(0,1fr)}.ins{flex-wrap:wrap}.ins .act{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}aside.side{display:none}.wrap{margin:0;border-radius:0;border:0;min-height:100%}.mobsteps{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}.mobsteps .brand{font-size:15px;padding:0}.mobsteps p{margin:8px 0 0;font-size:14px;color:var(--mute)}.top{display:none}}
+@media(max-width:600px){.upl{grid-template-columns:minmax(0,1fr)}.asset{grid-template-columns:minmax(0,1fr) auto}.asset .fi{display:none}.aisum{grid-column:1/-1}.fields,.sumg{grid-template-columns:minmax(0,1fr)}.ins{flex-wrap:wrap}.ins .act{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side" aria-label="Setup steps">
-    <div class="brand"><div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f3b2c" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>AI Fax Onboarding</div>
+    <div class="brand"><div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>Voice AI Onboarding</div>
     <div class="cust"><b>Shafer Vision Institute</b><span>Customer workspace · Go-live setup</span></div>
+    <div class="slab">ONBOARDING</div>
     <ol class="steps" id="steps"></ol>
-    <div class="sidefoot"><span id="prog">Step 1 of 8</span><div class="bar"><i id="progbar"></i></div></div>
+    <div class="sidefoot"><span id="prog">Step 1 of 9</span><div class="bar"><i id="progbar"></i></div></div>
   </aside>
-  <div>
-    <div class="mobsteps"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f3b2c" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>AI Fax Onboarding</div><p id="mobp">Step 1 of 8</p><div class="bar"><i id="mobbar"></i></div></div>
+  <div class="wrap">
+    <div class="mobsteps"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>Voice AI Onboarding</div><p id="mobp">Step 1 of 9</p><div class="bar"><i id="mobbar"></i></div></div>
+    <header class="top"><span class="crumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Home"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span aria-hidden="true">›</span>Onboarding<span aria-hidden="true">›</span><b id="crumb">Specialty</b></span>
+      <span class="topr"><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
     <main>
-      <div class="top"><span>Shafer Vision Institute · AI Voice Agent setup</span><span class="pill"><i></i>Autosaved</span></div>
       <section id="view" aria-live="polite"></section>
       <aside class="rail" id="rail"></aside>
     </main>
@@ -171,7 +224,7 @@ check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curre
 bigcheck:'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPECS=['Allergy','Dermatology','ENT','Gastroenterology','General Surgery','OBGYN','Ophthalmology','Orthopedics','Pain Management','Plastic Surgery','Podiatry','Urology'];
-const STEPS=['Specialty','Practice profile','Voice & greeting','Call types','Scheduling rules','Urgent triage','Integrations','Review & launch'];
+const STEPS=['Specialty','Practice profile','Voice & greeting','Call types','Scheduling rules','Urgent triage','Integrations','Asset library','Review & launch'];
 const WEEKLY=2140;
 const INTENTS=[
 {id:'sched',n:'New appointment scheduling',d:'Comprehensive, diabetic, contact lens and follow-up exams',share:31,rate:.96,rec:1},
@@ -195,7 +248,8 @@ v:{voice:'warm',agent:'Ava',lang:{en:1,es:1},greet:'Thank you for calling Shafer
 on:Object.fromEntries(INTENTS.map(i=>[i.id,!!i.rec])),
 sc:{direct:1,waitlist:1,remind:1,window:'90',newpt:1,appts:APPTS.map(a=>({...a}))},
 tr:{flags:[...REDFLAGS],xfer:'tech',after:'oncall',e911:1},
-ig:{ehrw:1,pm:1,elig:1,sms:1,phone:'Existing carrier (call forwarding)'}};
+ig:{ehrw:1,pm:1,elig:1,sms:1,phone:'Existing carrier (call forwarding)'},
+assets:[],al:{f:'All',q:''},up:{l:'Clinical script',uc:'postop'}};
 const INS={
 0:'Our ophthalmology template is pre-tuned for eye care call patterns: <b>9 call types and 9 visit types</b> are configured for you in the next steps.',
 1:'<b>81% of ophthalmology practices</b> in our network route calls by location so patients reach the right clinic and optical shop, <b>cutting transfers by 64%</b>.',
@@ -203,8 +257,38 @@ const INS={
 3:'<b>73% of ophthalmologists</b> in our network automate these 7 call types, removing <b>up to 98% of routine calls</b> from the front desk.',
 4:'<b>88% of eye care practices</b> let the agent book routine exams directly and hold surgical consults for staff review. Paired with reminders, <b>no-shows fell 31%</b>.',
 5:'<b>96% of ophthalmology practices</b> keep this exact red-flag list on immediate human transfer. Every one of them keeps the 911 safeguard on.',
+7:'Ophthalmology agents in our network reached deploy-ready with a median of <b>11 assets and about 450 recorded calls</b>. Practices that uploaded post-op scripts for both cataract and LASIK saw <b>40% fewer post-op transfers</b>.',
 6:'<b>79% of practices</b> connect EHR write-back and eligibility checks, so <b>94% of scheduling calls</b> finish without a staff callback.'};
+const NEED=90,UCOK=85,LABELS=['Call recordings','Clinical script','Policy','SOP','FAQ','Scheduling template'];
+const FILEIC={'Call recordings':'<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>','Scheduling template':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
+const fic=l=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FILEIC[l]||'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'}</svg>`;
+const GAPS={sched:'Add about 60 Spanish-language scheduling calls so every visit type can be booked in Spanish.',resched:'Add your late-cancel and no-show fee policy.',confirm:'Add your pre-visit prep scripts for dilation and surgery days.',optical:'Add about 25 contact lens reorder calls or your reorder SOP.',refill:'Add your preferred pharmacy list and glaucoma drop formulary.',postop:'Add LASIK post-op instructions and about 20 recorded post-op calls.',faq:'Add parking and accessibility details for each location.',billing:'Add your fee schedule and a sample of billing calls.',records:'Add your records release and referral letter workflow.'};
+const SUGG={sched:['Spanish scheduling calls (62 calls)','Call recordings',62],resched:['Late-cancel & no-show policy.pdf','Policy',0],confirm:['Surgery-day prep scripts.docx','Clinical script',0],optical:['Contact lens reorder calls (26 calls)','Call recordings',26],refill:['Preferred pharmacy & drop formulary.xlsx','Policy',0],postop:['LASIK post-op instructions.pdf','Clinical script',0],faq:['Location parking & access guide.docx','FAQ',0],billing:['Fee schedule & billing calls.zip','Call recordings',40],records:['Records release workflow.docx','SOP',0]};
+const SUMT={'Call recordings':u=>`Transcribed and de-identified. Teaches the agent how patients phrase ${u} requests and how your staff resolve them, adding new phrasing and edge cases.`,'Clinical script':u=>`Approved wording the agent will quote for ${u}. Anything outside the script is escalated to staff rather than improvised.`,'Policy':u=>`Rules the agent applies to ${u}, including the exceptions that need staff approval.`,'SOP':u=>`Step-by-step process the agent follows for ${u}: which system to check, what to tell the patient and when to hand off.`,'FAQ':u=>`Verified answers the agent can give directly for ${u}, so it no longer transfers these questions.`,'Scheduling template':u=>`Visit types, durations and provider rules the agent uses when handling ${u}.`};
+const A0=[
+{n:'Front desk scheduling calls, Oct 2026',l:'Call recordings',d:'2026-11-18',calls:412,pts:{sched:45,resched:40},sum:'412 de-identified calls taught the agent how patients ask for exams ("I need my eyes checked", "the eye exam my diabetes doctor wants") and how staff confirm insurance before booking. Main source for scheduling and rescheduling phrasing.'},
+{n:'Visit type & provider matrix.xlsx',l:'Scheduling template',d:'2026-11-18',pts:{sched:35},sum:'Maps 9 visit types to eligible providers, durations and locations. The agent now books LASIK consults only with refractive surgeons and keeps pediatric exams with the 2 pediatric ODs.'},
+{n:'Cancellation & waitlist policy.pdf',l:'Policy',d:'2026-11-19',pts:{resched:60,confirm:20},sum:'Sets the 24-hour cancellation rule and waitlist order. The agent offers freed slots to waitlisted patients first and reminds callers of the policy when they cancel late.'},
+{n:'Cataract post-op instructions.pdf',l:'Clinical script',d:'2026-11-20',pts:{postop:50},sum:'Approved drop schedule and eye shield guidance for days 1 to 30 after cataract surgery. Covers cataract questions only; LASIK post-op questions still go to staff.'},
+{n:'Optical order workflow.docx',l:'SOP',d:'2026-11-21',pts:{optical:65},sum:'Explains the 5 order stages for glasses, from lab to pickup. The agent can tell patients where their order is, but has little guidance yet on contact lens reorders.'},
+{n:'Practice FAQ, hours & directions.docx',l:'FAQ',d:'2026-11-22',pts:{faq:90},sum:'Hours, addresses, accepted vision plans and how long dilation lasts for all 3 locations. Answers about 90% of general questions without a transfer.'},
+{n:'Glaucoma refill policy.pdf',l:'Policy',d:'2026-11-25',pts:{refill:55},sum:'Defines which drops can be refilled without a visit and the 12-month exam rule. Missing pharmacy preferences, so the agent still asks staff where to send some refills.'},
+{n:'Spanish-language calls sample',l:'Call recordings',d:'2026-12-01',calls:38,pts:{sched:8,optical:15},sum:'38 Spanish calls give the agent a first set of Spanish phrasing for scheduling and order status. Too few to cover every visit type in Spanish yet.'},
+{n:'Reminder & pre-visit scripts.docx',l:'Clinical script',d:'2026-12-02',pts:{confirm:70},sum:'Confirmation scripts with dilation, driver and "bring your current glasses" reminders. The agent uses this wording on outbound reminder calls and when patients call to confirm.'}];
 const $=id=>document.getElementById(id);
+let aid=0;
+S.assets=A0.map(a=>({...a,id:++aid,busy:0}));
+const todayS=()=>{const t=new Date();return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const fdate=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const iname=id=>INTENTS.find(i=>i.id===id).n;
+const cov=id=>Math.min(100,S.assets.filter(a=>!a.busy).reduce((t,a)=>t+(a.pts[id]||0),0));
+const ready=()=>{const on=INTENTS.filter(i=>S.on[i.id]);const w=on.reduce((t,i)=>t+i.share,0)||1;const pct=Math.round(on.reduce((t,i)=>t+i.share*cov(i.id),0)/w);return{pct,ok:pct>=NEED,on,gaps:on.filter(i=>cov(i.id)<UCOK)}};
+const meter=r=>`<div class="meter ${r.ok?'ok':''}" role="progressbar" aria-valuenow="${r.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Training readiness"><i style="width:${r.pct}%"></i><b style="left:${NEED}%"></b></div><div class="mlab"><span style="left:${NEED}%">Deploy at ${NEED}%</span></div>`;
+const addAsset=(n,l,uc,calls)=>{const a={id:++aid,n,l,d:todayS(),calls:calls||0,pts:{[uc]:l==='Call recordings'?45:40},busy:1,sum:''};S.assets.unshift(a);a.sum=`Adds training for ${iname(uc).toLowerCase()}. `+SUMT[l](iname(uc).toLowerCase());setTimeout(()=>{a.busy=0;keep()},1500);keep()};
+const keep=()=>{const sy=window.scrollY;render();window.scrollTo({top:sy})};
+const assetList=()=>{const q=S.al.q.trim().toLowerCase();const list=S.assets.filter(a=>(S.al.f==='All'||a.l===S.al.f)&&(!q||(a.n+' '+a.sum).toLowerCase().includes(q)));
+return list.length?list.map(a=>`<div class="asset"><span class="fi">${fic(a.l)}</span><div><h3>${esc(a.n)}</h3><div class="meta"><select id="as.${a.id}" aria-label="Label for ${esc(a.n)}">${LABELS.map(l=>`<option ${l===a.l?'selected':''}>${l}</option>`).join('')}</select><span>Uploaded ${fdate(a.d)}</span>${a.calls?`<span>${a.calls} calls</span>`:''}${Object.keys(a.pts).map(k=>`<span class="utag">${esc(iname(k))}</span>`).join('')}</div></div><div class="acts"><button class="btn sm gh" data-rmasset="${a.id}" aria-label="Remove ${esc(a.n)}">Remove</button></div>
+<div class="aisum ${a.busy?'busy':''}"><b>${ic.spark.replace('width="22" height="22"','width="16" height="16"')}${a.busy?'Analyzing asset…':'AI summary'}</b>${a.busy?'Reading the file, de-identifying patient details and mapping it to use cases.':esc(a.sum)}</div></div>`).join(''):`<div class="empty">No assets match this filter.</div>`};
 const stat=()=>{let res=0;const rows=INTENTS.map(i=>{let r=i.rate;if(i.id==='sched'||i.id==='resched'){if(!S.sc.direct)r*=.55;if(!S.ig.ehrw)r*=.6}if(i.id==='billing'&&!S.ig.elig)r*=.7;const on=S.on[i.id];const v=on?i.share*r:0;res+=v;return{...i,onv:on,pct:Math.round(i.share*r)}});const calls=Math.round(WEEKLY*res/100);return{pct:Math.round(res),calls,hrs:Math.round(calls*4.5/60),rows}};
 const insight=(k,applyFn)=>INS[k]?`<div class="ins">${ic.spark}<p>${INS[k]}</p>${applyFn?`<button class="btn sm gh act" data-apply="${k}">Reset to recommended</button>`:''}</div>`:'';
 const sw=(id,on,attr='')=>`<label class="sw"><input type="checkbox" id="${id}" ${on?'checked':''} ${attr}><span></span></label>`;
@@ -254,7 +338,17 @@ ${[['tech','Triage technician','Direct line, rolls to front desk'],['md','Physic
 <div class="row"><div class="t"><b>Real-time eligibility<span class="rec">Recommended</span></b><span>Checks vision and medical plans (VSP, EyeMed, Medicare) before booking</span></div>${sw('ig.elig',S.ig.elig)}</div>
 <div class="row"><div class="t"><b>Two-way texting<span class="rec">Recommended</span></b><span>Sends intake forms, insurance card uploads and confirmations</span></div>${sw('ig.sms',S.ig.sms)}</div>
 <div class="row"><div class="t"><b>Phone connection</b><span>How calls reach the agent</span></div><select id="ig.phone" style="width:auto">${['Existing carrier (call forwarding)','SIP trunk','New number from us'].map(o=>`<option ${S.ig.phone===o?'selected':''}>${o}</option>`).join('')}</select></div></div></div>${navBtns()}`,
-()=>S.launched?`<div class="card done-hero"><div class="ok">${ic.bigcheck}</div><h1>${esc(S.v.agent)} is live for ${esc(S.p.name)}</h1><p class="lede" style="margin:0 auto 20px">Calls to ${esc(S.p.phone)} are now answered by your AI agent. Your success manager will review the first 200 calls with your team.</p><button class="btn" data-goto="7" id="unlaunch">Back to summary</button></div>`:
+()=>{const r=ready(),calls=S.assets.reduce((t,a)=>t+(a.calls||0),0),last=S.assets.reduce((m,a)=>a.d>m?a.d:m,'0');return`<h1>Train your agent with your own assets</h1><p class="lede">Upload call recordings, scripts and policies from ${esc(S.p.name)}. Each asset is de-identified, summarized and mapped to the use cases it trains.</p>
+<div class="stack-g">${insight(7)}<div class="card"><div class="rhead"><h2>Training readiness</h2><span class="status ${r.ok?'st-ok':'st-need'}">${r.ok?ic.check+' Ready to deploy':'Needs more training'}</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px"><div class="big">${r.pct}%</div><div style="color:var(--mute);font-size:15px;flex:1 1 240px">${r.ok?`Trained enough to go live. ${r.gaps.length?r.gaps.length+' use case'+(r.gaps.length>1?'s':'')+' would still improve with more assets.':'Every enabled use case is fully trained.'}`:`${r.on.length-r.gaps.length} of ${r.on.length} enabled use cases are fully trained. Close the gaps below to reach ${NEED}%.`}</div></div>
+${meter(r)}<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><div><b>${S.assets.length}</b><span>assets</span></div><div><b>${calls.toLocaleString()}</b><span>recorded calls</span></div><div><b>${last>'0'?fdate(last):'None'}</b><span>last upload</span></div></div></div>
+<div class="card"><h2>Training by use case</h2><p class="sub">Use cases are fully trained at ${UCOK}%. Only call types you turned on count toward readiness.</p>
+${INTENTS.map(i=>{const on=S.on[i.id],c=cov(i.id),ok=c>=UCOK;return`<div class="uc ${!on?'off':ok?'':'need'}"><b style="font-size:15px">${i.n}</b><span class="status ${!on?'st-off':ok?'st-ok':'st-need'}">${!on?'Off':ok?'Trained':'Needs more'}</span><span class="pc">${on?c+'%':'–'}</span>${on?`<div class="tr"><i style="width:${c}%"></i></div>`:''}${on&&!ok?`<div class="gap"><p>${GAPS[i.id]}</p><button class="btn sm" data-upfor="${i.id}">Upload</button><button class="btn sm gh" data-sugg="${i.id}">Add example asset</button></div>`:''}</div>`}).join('')}</div>
+<div class="card" id="library"><h2>Asset library</h2><p class="sub">Relabel or remove assets at any time. The agent retrains within a few minutes of each change.</p>
+<form class="upl" id="upform"><label class="f" style="grid-column:1/-1">File<input type="file" id="up.file"></label><label class="f">Label<select id="up.l">${LABELS.map(l=>`<option ${l===S.up.l?'selected':''}>${l}</option>`).join('')}</select></label><label class="f">Use case<select id="up.uc">${INTENTS.filter(i=>S.on[i.id]).map(i=>`<option value="${i.id}" ${i.id===S.up.uc?'selected':''}>${i.n}</option>`).join('')}</select></label><button class="btn p">Upload</button><p id="upmsg" style="grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)">Audio, PDF, Word, Excel or text. Patient details are removed before training.</p></form>
+<div class="fbar">${['All',...LABELS].map(l=>{const n=l==='All'?S.assets.length:S.assets.filter(a=>a.l===l).length;return`<button class="fchip" data-filt="${l}" aria-pressed="${S.al.f===l}">${l} ${n}</button>`}).join('')}<input type="text" id="al.q" placeholder="Search assets and summaries" aria-label="Search assets" value="${esc(S.al.q)}"></div>
+<div id="alist">${assetList()}</div></div></div>${navBtns()}`},
+()=>S.launched?`<div class="card done-hero"><div class="ok">${ic.bigcheck}</div><h1>${esc(S.v.agent)} is live for ${esc(S.p.name)}</h1><p class="lede" style="margin:0 auto 20px">Calls to ${esc(S.p.phone)} are now answered by your AI agent. Your success manager will review the first 200 calls with your team.</p><button class="btn" data-goto="8" id="unlaunch">Back to summary</button></div>`:
 `<h1>Review and launch</h1><p class="lede">Place a test call before going live. Changes stay editable after launch.</p>
 <div class="stack-g"><div class="sumg">
 ${[[1,'Practice profile',[S.p.name,S.p.locs+' locations · '+S.p.providers,'Routing: '+({location:'by location',dept:'by department',single:'single queue'})[S.p.route]]],
@@ -262,10 +356,11 @@ ${[[1,'Practice profile',[S.p.name,S.p.locs+' locations · '+S.p.providers,'Rout
 [3,'Call types',[INTENTS.filter(i=>S.on[i.id]).length+' of '+INTENTS.length+' call types automated',...INTENTS.filter(i=>!S.on[i.id]).slice(0,2).map(i=>i.n+' → staff')]],
 [4,'Scheduling',[S.sc.appts.filter(a=>a.m==='ai').length+' visit types booked directly',S.sc.appts.filter(a=>a.m==='staff').length+' held for staff review',S.sc.window+'-day booking window']],
 [5,'Urgent triage',[S.tr.flags.length+' red-flag symptoms',({tech:'Triage technician',md:'Physician on duty',desk:'Front desk'})[S.tr.xfer]+' in hours',S.tr.after==='oncall'?'On-call page after hours':'Urgent voicemail after hours']],
-[6,'Integrations',[S.p.ehr+(S.ig.ehrw?' read & write':' not connected'),S.ig.elig?'Eligibility checks on':'Eligibility off',S.ig.phone]]].map(([g,t,l])=>`<div class="card"><h3>${t}<button class="btn sm gh" data-goto="${g}">Edit</button></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+[6,'Integrations',[S.p.ehr+(S.ig.ehrw?' read & write':' not connected'),S.ig.elig?'Eligibility checks on':'Eligibility off',S.ig.phone]],
+[7,'Asset library',[S.assets.length+' assets, '+S.assets.reduce((t,a)=>t+(a.calls||0),0)+' recorded calls','Training readiness '+ready().pct+'% (deploy at '+NEED+'%)',ready().gaps.length?ready().gaps.length+' use cases need more assets':'All use cases trained']]].map(([g,t,l])=>`<div class="card"><h3>${t}<button class="btn sm gh" data-goto="${g}">Edit</button></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
 <div class="card"><div class="row" style="border:0;flex-wrap:wrap"><div class="t"><b>Test line: (555) 019-4471</b><span>Call from any phone to hear ${esc(S.v.agent)} with these settings. Test calls never touch real patient records.</span></div><button class="btn" id="copytest">Copy number</button></div></div></div>
-${navBtns('Launch agent')}`];
-const rail=()=>{const s=stat();return`<div class="card"><h2>Projected impact</h2><p class="sub">Based on ${WEEKLY.toLocaleString()} inbound calls a week</p><div class="big">${s.pct}%</div><div style="font-size:14px;color:var(--mute);margin-top:4px">of calls resolved without staff</div>
+${ready().ok?navBtns('Launch agent'):`<div class="blocked" style="margin-top:22px"><p>Training readiness is ${ready().pct}%. Reach ${NEED}% in the asset library before launching.</p><button class="btn sm" data-goto="7">Open asset library</button></div><div class="nav"><button class="btn" data-go="back">Back</button><button class="btn p" disabled>Launch agent</button></div>`}`];
+const rail=()=>{const s=stat(),r=ready();return`<div class="card"><div class="rhead"><h2>Training readiness</h2><span class="status ${r.ok?'st-ok':'st-need'}">${r.ok?'Ready':'Not ready'}</span></div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:30px;font-weight:700;margin-top:6px">${r.pct}%</div>${meter(r)}${S.step!==7?`<button class="btn sm gh" data-goto="7" style="padding:0" ${S.max<7?'disabled':''}>${r.gaps.length} use case${r.gaps.length===1?'':'s'} need more assets</button>`:''}</div><div class="card"><h2>Projected impact</h2><p class="sub">Based on ${WEEKLY.toLocaleString()} inbound calls a week</p><div class="big">${s.pct}%</div><div style="font-size:14px;color:var(--mute);margin-top:4px">of calls resolved without staff</div>
 <div class="kv"><div><b>${s.calls.toLocaleString()}</b><span>calls / week</span></div><div><b>${s.hrs} hrs</b><span>staff time saved</span></div></div>
 <div class="mix">${s.rows.map(r=>`<div class="${r.onv?'':'off'}"><div class="l"><span>${r.n}</span><span class="v">${r.onv?r.pct:0}%</span></div><div class="tr"><i style="width:${(r.onv?r.pct:0)/31*100}%"></i></div></div>`).join('')}</div></div>
 <div class="card"><h2>Call preview</h2><p class="sub">${({warm:'Warm & calm',bright:'Bright & upbeat',formal:'Professional'})[S.v.voice]} voice</p>
@@ -276,9 +371,11 @@ const rail=()=>{const s=stat();return`<div class="card"><h2>Projected impact</h2
 const render=()=>{
 $('steps').innerHTML=STEPS.map((t,k)=>`<li><button data-goto="${k}" class="${k===S.step?'on':k<S.max||S.launched?'done':''}" ${k>S.max?'disabled':''} ${k===S.step?'aria-current="step"':''}><span class="n">${k<S.max&&k!==S.step||S.launched?ic.check:k+1}</span>${t}</button></li>`).join('');
 const pct=((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;$('mobbar').style.width=pct;
-$('prog').textContent=`Step ${S.step+1} of ${STEPS.length}`;$('mobp').textContent=`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`;
+$('prog').textContent=`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=STEPS[S.step];$('mobp').textContent=`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`;
 $('view').innerHTML=V[S.step]();$('rail').innerHTML=rail();
+const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
+let tt;const toast=(m,undo)=>{document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`<span></span>${undo?'<button>Undo</button>':''}`;d.firstChild.textContent=m;if(undo)d.querySelector('button').onclick=()=>{undo();d.remove()};document.body.appendChild(d);tt=setTimeout(()=>d.remove(),5000)};
 const go=k=>{S.step=Math.max(0,Math.min(STEPS.length-1,k));S.max=Math.max(S.max,S.step);render();window.scrollTo({top:0});const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 const reset=k=>{if(k==1)S.p.route='location';if(k==2)Object.assign(S.v,{voice:'warm',pace:'slow',lang:{en:1,es:1}});if(k==3)INTENTS.forEach(i=>S.on[i.id]=!!i.rec);if(k==4)Object.assign(S.sc,{direct:1,waitlist:1,remind:1,newpt:1,window:'90',appts:APPTS.map(a=>({...a}))});if(k==5)Object.assign(S.tr,{flags:[...REDFLAGS],xfer:'tech',after:'oncall'});if(k==6)Object.assign(S.ig,{ehrw:1,pm:1,elig:1,sms:1});render()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -289,12 +386,16 @@ if(t.id==='unlaunch'){S.launched=false;render();return}
 if(t.dataset.goto!==undefined){S.launched=false;go(+t.dataset.goto);return}
 if(t.dataset.apply){reset(+t.dataset.apply);return}
 if(t.dataset.rmflag!==undefined){S.tr.flags.splice(+t.dataset.rmflag,1);render();return}
+if(t.dataset.filt){S.al.f=t.dataset.filt;keep();return}
+if(t.dataset.rmasset){const k=S.assets.findIndex(a=>a.id==t.dataset.rmasset);const [a]=S.assets.splice(k,1);keep();toast(`Removed ${a.n}`,()=>{S.assets.splice(k,0,a);keep()});return}
+if(t.dataset.upfor){S.up.uc=t.dataset.upfor;keep();$('library').scrollIntoView({behavior:'smooth'});$('up.file').focus({preventScroll:true});return}
+if(t.dataset.sugg){const [n,l,c]=SUGG[t.dataset.sugg];addAsset(n,l,t.dataset.sugg,c);toast(`Added ${n}`);return}
 if(t.id==='copytest'){navigator.clipboard?.writeText('(555) 019-4471').then(()=>{t.textContent='Copied'},()=>{t.textContent='(555) 019-4471'})}});
 document.addEventListener('change',e=>{const t=e.target,id=t.id||'',[a,b]=id.split('.');
 if(t.name==='route')S.p.route=t.value;else if(t.name==='voice')S.v.voice=t.value;else if(t.name==='pace')S.v.pace=t.value;else if(t.name==='xfer')S.tr.xfer=t.value;else if(t.name==='after')S.tr.after=t.value;
-else if(a==='in')S.on[b]=t.checked;else if(a==='lang')S.v.lang[b]=t.checked?1:0;else if(a==='sc')S.sc[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ig')S.ig[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ap')S.sc.appts[+b].m=t.value;else if(a==='p'&&b==='ehr')S.p.ehr=t.value;else return;
+else if(a==='in')S.on[b]=t.checked;else if(a==='lang')S.v.lang[b]=t.checked?1:0;else if(a==='sc')S.sc[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ig')S.ig[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ap')S.sc.appts[+b].m=t.value;else if(a==='p'&&b==='ehr')S.p.ehr=t.value;else if(a==='as'){const x=S.assets.find(z=>z.id==b);if(x)x.l=t.value}else if(a==='up'){if(b!=='file')S.up[b]=t.value;return}else return;
 const sy=window.scrollY;render();window.scrollTo({top:sy});const el=document.getElementById(id)||document.querySelector(`[name="${t.name}"][value="${t.value}"]`);el?.focus({preventScroll:true})});
-document.addEventListener('input',e=>{const t=e.target,[a,b]=(t.id||'').split('.');if(a==='p'&&b!=='ehr')S.p[b]=t.value;else if(a==='v')S.v[b]=t.value;else return;$('rail').innerHTML=rail();
+document.addEventListener('input',e=>{const t=e.target,[a,b]=(t.id||'').split('.');if(a==='al'){S.al.q=t.value;$('alist').innerHTML=assetList();return}if(a==='p'&&b!=='ehr')S.p[b]=t.value;else if(a==='v')S.v[b]=t.value;else return;$('rail').innerHTML=rail();
 const n=document.querySelector('.cust b');if(n&&b==='name')n.textContent=t.value});
 render();
 }
