@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ModVoice Onboarding</title>
-<meta name="claude:search" content="ModVoice Onboarding. Opens on a welcome page congratulating the practice, with results from similar practices. A step-by-step onboarding wizard prototype for configuring an AI phone agent at a medical practice. The user picks a specialty, then reviews recommended settings for practice details, voice, call types, scheduling, urgent-symptom escalation and integrations before launching. A data repository section lets the user upload labelled training files, read an AI summary of each, and track per-use-case training progress toward a deploy-ready bar. Soft lavender SaaS look with a light sidebar stepper, a white main panel with breadcrumb bar, purple accents, serif figures, recommendation callouts and a live projected-impact panel.">
+<meta name="claude:search" content="ModVoice Onboarding. Includes a go-live plan for a soft launch with a daily call limit, and a monitoring dashboard of handled calls with outcomes and full call playback. Opens on a welcome page congratulating the practice, with results from similar practices. A step-by-step onboarding wizard prototype for configuring an AI phone agent at a medical practice. The user picks a specialty, then reviews recommended settings for practice details, voice, call types, scheduling, urgent-symptom escalation and integrations before launching. A data repository section lets the user upload labelled training files, read an AI summary of each, and track per-use-case training progress toward a deploy-ready bar. Soft lavender SaaS look with a light sidebar stepper, a white main panel with breadcrumb bar, purple accents, serif figures, recommendation callouts and a live projected-impact panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
@@ -198,6 +198,84 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .blocked{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ambt);color:var(--amberd);border-radius:12px;padding:12px 14px;font-size:15px}
 .blocked p{margin:0;flex:1 1 240px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--leafd);padding:6px 12px;border-radius:999px;border:1px solid var(--tintb);background:var(--tint)}
+.hbtn[aria-current=page]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.hbtn:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.capv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:6px 0 8px}
+.capv>span:last-child{color:var(--mute);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--leaf);height:28px}
+.rlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+input[type=date],input[type=time]{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:44px;width:100%}
+.ramp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:150px;margin-top:8px}
+.ramp div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:13px;color:var(--mute)}
+.ramp i{display:block;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--leaf) 30%,transparent);margin-bottom:6px}
+.ramp div:first-child i{background:var(--leaf)}
+.ramp b{color:var(--ink);font-size:14px}
+.when{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,46%),1fr));gap:12px}
+.kpis .card{padding:14px 16px}
+.kpis b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1}
+.kpis span{font-size:13px;color:var(--mute)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.dwrap{position:relative;margin-top:22px}
+.dch{display:flex;align-items:flex-end;gap:10px;height:190px;border-bottom:1px solid var(--line)}
+.dcol{all:unset;box-sizing:border-box;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border-radius:6px 6px 0 0}
+.dcol i{display:block;width:100%}
+.dcol i:first-child{border-radius:6px 6px 0 0}
+.dcol[aria-pressed=true]{outline:2px solid var(--leaf);outline-offset:3px}
+.dcol:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.capl{position:absolute;left:0;right:0;border-top:2px dashed var(--amber);pointer-events:none}
+.capl span{position:absolute;right:0;top:-21px;font-size:12px;font-weight:600;color:var(--amberd);background:var(--card);padding:0 4px}
+.dlab{display:flex;gap:10px;margin-top:6px}
+.dlab span{flex:1;text-align:center;font-size:12px;color:var(--mute);line-height:1.3}
+.dlab b{display:block;color:var(--ink)}
+.g-res{background:var(--teal)}.g-tr{background:var(--blue)}.g-u{background:var(--warn)}.g-h{background:light-dark(#c9c6d6,#4a4760)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ob{display:grid;gap:9px;margin-top:6px}
+.ob .l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px}
+.ob .l span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
+.ob .tr{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:3px}
+.ob .tr i{display:block;height:100%}
+.st-tr{background:light-dark(#e3f0fb,#14273a);color:light-dark(#1f5f94,#8cc4f0)}
+.st-u{background:var(--warnt);color:var(--warn)}
+.ctab td:nth-child(5){font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctab td:first-child{white-space:nowrap}
+.rvl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rv{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.rv small{display:block;color:var(--mute);font-size:13px}
+.rv .dot{width:10px;height:10px;border-radius:50%}
+.mback{position:fixed;inset:0;background:rgba(20,16,40,.45);z-index:40;display:grid;place-items:center;padding:16px}
+.mbox{background:var(--card);border-radius:18px;width:min(780px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(30,20,80,.3)}
+.mh{display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border-bottom:1px solid var(--line)}
+.mh>div{flex:1}
+.mh h2{margin:0 0 2px}
+.mx{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;flex:none}
+.mx:hover{background:var(--soft)}
+.mx:focus-visible{outline:2px solid var(--leaf)}
+.player{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--soft)}
+.ptrack{flex:1 1 160px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--leaf) 15%,transparent);overflow:hidden}
+.ptrack i{display:block;height:100%;width:0;background:var(--leaf)}
+#ptime{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+.player select{width:auto;min-height:38px;padding:4px 8px}
+.mbody{overflow-y:auto;padding:16px 20px;display:grid;gap:14px}
+.msum{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:14px}
+.msum b{color:var(--leafd)}
+.msum p{margin:4px 0}
+.msum ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.mtx{display:flex;flex-direction:column;gap:4px}
+.ln{all:unset;box-sizing:border-box;display:grid;grid-template-columns:42px 56px minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;line-height:1.45}
+.ln:hover{background:var(--soft)}
+.ln:focus-visible{outline:2px solid var(--leaf)}
+.ln.cur{background:var(--tint);box-shadow:inset 3px 0 0 var(--leaf)}
+.ln .ts{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px}
+.ln b{font-size:13px}
+.ln.c b{color:var(--teald)}
+.ln.a b{color:var(--leafd)}
+.ev{font-size:12px;font-weight:600;color:var(--teald);background:var(--tealt);border-radius:999px;padding:3px 10px;align-self:flex-start;margin:2px 0 2px 60px}
+.mf{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ln{grid-template-columns:40px minmax(0,1fr)}.ln b{display:none}.ev{margin-left:0}.ramp{height:120px}}
 .rail .card{padding:18px 20px}
 .rail .rhead h2,.rail .card>h2{font-size:18px}
 .rtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
@@ -216,7 +294,7 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .rail .mix .tr{height:8px;margin-top:3px}
 .rail .note{margin:0;font-size:13px}
 .pin .rnum{font-size:34px}
-.segs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:10px 0}
+.segs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin:10px 0}
 .segs button{all:unset;cursor:pointer;height:12px;border-radius:4px;background:color-mix(in srgb,var(--leaf) 16%,transparent)}
 .segs button.d{background:var(--leaf)}
 .segs button.c{outline:2px solid var(--leaf);outline-offset:2px}
@@ -343,7 +421,7 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
   <div class="wrap">
     <div class="mobsteps"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>ModVoice Onboarding</div><p id="mobp">Step 1 of 9</p><div class="bar"><i id="mobbar"></i></div></div>
     <header class="top"><span class="crumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Home"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span aria-hidden="true">›</span>Onboarding<span aria-hidden="true">›</span><b id="crumb">Specialty</b></span>
-      <span class="topr"><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
+      <span class="topr"><button class="hbtn" data-mon="1" id="monbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Monitoring</button><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
     <div class="body">
       <main id="center"><section id="view" aria-live="polite"></section></main>
       <aside class="rail" id="rail" aria-label="Practice insights"></aside>
@@ -368,7 +446,7 @@ play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path 
 bigcheck:'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPECS=['Allergy','Dermatology','ENT','Gastroenterology','General Surgery','OBGYN','Ophthalmology','Orthopedics','Pain Management','Plastic Surgery','Podiatry','Urology'];
-const STEPS=['Specialty','Practice profile','Voice & greeting','Call types','Scheduling rules','Urgent triage','Integrations','ModRepo','Review & launch'];
+const STEPS=['Specialty','Practice profile','Voice & greeting','Call types','Scheduling rules','Urgent triage','Integrations','ModRepo','Go-live plan','Review & launch'];
 const WEEKLY=2140;
 const INTENTS=[
 {id:'sched',n:'New appointment scheduling',d:'Comprehensive, diabetic, contact lens and follow-up exams',share:31,rate:.96,rec:1},
@@ -393,7 +471,8 @@ on:Object.fromEntries(INTENTS.map(i=>[i.id,!!i.rec])),
 sc:{direct:1,waitlist:1,remind:1,window:'90',newpt:1,appts:APPTS.map(a=>({...a}))},
 tr:{flags:[...REDFLAGS],xfer:'tech',after:'oncall',e911:1},
 ig:{ehrw:1,pm:1,elig:1,sms:1,phone:'Existing carrier (call forwarding)'},
-assets:[],al:{f:'All',q:''},up:{l:'Clinical script',uc:'postop'}};
+assets:[],al:{f:'All',q:''},up:{l:'Clinical script',uc:'postop'},
+mon:0,mf:{day:-1,f:'All',q:''},rev:{},gl:null};
 const INS={
 0:'Our ophthalmology template is pre-tuned for eye care call patterns: <b>9 call types and 9 visit types</b> are configured for you in the next steps.',
 1:'<b>81% of ophthalmology practices</b> in our network route calls by location so patients reach the right clinic and optical shop, <b>cutting transfers by 64%</b>.',
@@ -401,6 +480,7 @@ const INS={
 3:'<b>73% of ophthalmologists</b> in our network automate these 7 call types, removing <b>up to 98% of routine calls</b> from the front desk.',
 4:'<b>88% of eye care practices</b> let the agent book routine exams directly and hold surgical consults for staff review. Paired with reminders, <b>no-shows fell 31%</b>.',
 5:'<b>96% of ophthalmology practices</b> keep this exact red-flag list on immediate human transfer. Every one of them keeps the 911 safeguard on.',
+8:'<b>92% of practices</b> in our network start with a soft launch of about 150 calls a day. They reach full volume in a median of <b>3 weeks</b>, with <b>40% fewer escalations</b> in week one than practices that launch fully.',
 7:'Ophthalmology agents in our network reached deploy-ready with a median of <b>11 assets and about 450 recorded calls</b>. Practices that uploaded post-op scripts for both cataract and LASIK saw <b>40% fewer post-op transfers</b>.',
 6:'<b>79% of practices</b> connect EHR write-back and eligibility checks, so <b>94% of scheduling calls</b> finish without a staff callback.'};
 const NEED=90,UCOK=85,LABELS=['Call recordings','Clinical script','Policy','SOP','FAQ','Scheduling template'];
@@ -501,7 +581,23 @@ ${INTENTS.map(i=>{const on=S.on[i.id],c=cov(i.id),ok=c>=UCOK;return`<div class="
 <form class="upl" id="upform"><label class="f" style="grid-column:1/-1">File<input type="file" id="up.file"></label><label class="f">Label<select id="up.l">${LABELS.map(l=>`<option ${l===S.up.l?'selected':''}>${l}</option>`).join('')}</select></label><label class="f">Use case<select id="up.uc">${INTENTS.filter(i=>S.on[i.id]).map(i=>`<option value="${i.id}" ${i.id===S.up.uc?'selected':''}>${i.n}</option>`).join('')}</select></label><button class="btn p">Upload</button><p id="upmsg" style="grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)">Audio, PDF, Word, Excel or text. Patient details are removed before training.</p></form>
 <div class="fbar">${['All',...LABELS].map(l=>{const n=l==='All'?S.assets.length:S.assets.filter(a=>a.l===l).length;return`<button class="fchip" data-filt="${l}" aria-pressed="${S.al.f===l}">${l} ${n}</button>`}).join('')}<input type="text" id="al.q" placeholder="Search assets and summaries" aria-label="Search assets" value="${esc(S.al.q)}"></div>
 <div id="alist">${assetList()}</div></div></div>${navBtns()}`},
-()=>S.launched?`<div class="card done-hero"><div class="ok">${ic.bigcheck}</div><h1>${esc(S.v.agent)} is live for ${esc(S.p.name)}</h1><p class="lede" style="margin:0 auto 20px">Calls to ${esc(S.p.phone)} are now answered by your AI agent. Your success manager will review the first 200 calls with your team.</p><button class="btn" data-goto="8" id="unlaunch">Back to summary</button></div>`:
+()=>{const g=S.gl,dl=410,ag=esc(S.v.agent),rp=rampOf(g.cap);return`<h1>Plan your go-live</h1><p class="lede">Choose when ${ag} starts answering calls and how many it takes on at first. A soft launch lets your team watch real calls before ${ag} handles everything.</p>
+<div class="stack-g">${insight(8,1)}
+<div class="card"><h2>Launch type</h2><div class="opts">${[['soft','Soft launch','A daily call limit, with the rest ringing through to staff as today'],['full','Full launch','The agent answers every call from day one']].map(([v,b,x])=>`<label class="opt"><input type="radio" name="glmode" value="${v}" ${g.mode===v?'checked':''}><b>${b}${v==='soft'?'<span class="rec">Recommended</span>':''}</b><span>${x}</span></label>`).join('')}</div></div>
+<div class="card"><h2>Start date and time</h2><p class="sub">Practice local time. Start on a weekday morning so staff are on hand to watch the first calls.</p><div class="fields"><label class="f">Start date<input type="date" id="gl.date" min="${dstr(1)}" value="${g.date}"></label><label class="f">Start time<input type="time" id="gl.time" value="${g.time}" step="900"></label></div>
+<div class="when">${ic.check}<span>${ag} goes live <b>${fwhen()}</b>.</span></div></div>
+${g.mode==='soft'?`<div class="card"><div class="rhead"><h2>Daily call limit</h2><span class="rec">Recommended: 150</span></div><p class="sub">Once ${ag} reaches the limit, calls ring through to your staff as they do today.</p>
+<div class="capv"><span class="rnum" id="capv">${g.cap}</span><span>calls a day, about <b id="cappct">${Math.round(g.cap/dl*100)}%</b> of a typical weekday’s ${dl} calls</span></div>
+<input type="range" id="gl.cap" min="25" max="400" step="25" value="${g.cap}" aria-label="Daily call limit"><div class="rlab"><span>25</span><span>400</span></div>
+<div class="chips" style="margin-top:10px">${[50,150,300].map(v=>`<button class="fchip" data-cap="${v}" aria-pressed="${g.cap===v}">${v} a day</button>`).join('')}</div></div>
+<div class="card"><h2>Which calls go to ${ag} first</h2><p class="sub">Up to the daily limit.</p><div class="opts">${[['overflow','After-hours and missed calls','Calls staff can’t pick up within 4 rings, plus evenings and weekends'],['types','Routine call types','Scheduling, confirmations, glasses status and FAQs'],['all','Any call','First come, first served']].map(([v,b,x])=>`<label class="opt"><input type="radio" name="glroute" value="${v}" ${g.route===v?'checked':''}><b>${b}${v==='overflow'?'<span class="rec">Recommended</span>':''}</b><span>${x}</span></label>`).join('')}</div></div>
+<div class="card"><div class="row" style="border:0;padding-top:0"><div class="t"><b>Ramp up week by week<span class="rec">Recommended</span></b><span>Raise the limit each week while quality stays above 95%. You approve each step.</span></div>${sw('gl.ramp',g.ramp)}</div>
+${g.ramp?`<div class="ramp" aria-label="Ramp-up plan">${rp.map((v,i)=>`<div><i style="height:${v==='All'?100:Math.round(v/dl*100)}%"></i><b>${v==='All'?'All calls':v+' a day'}</b><span>Week ${i+1}</span></div>`).join('')}</div>`:''}</div>`:''}
+<div class="card"><h2>Monitoring alerts</h2><p class="sub">Every call is recorded and summarized on your monitoring dashboard.</p>
+<div class="row"><div class="t"><b>Urgent escalation alerts<span class="rec">Recommended</span></b><span>Text the practice manager whenever a red-flag call is transferred</span></div>${sw('gl.au',g.au)}</div>
+<div class="row"><div class="t"><b>Daily summary email</b><span>Calls handled, outcomes and calls to review, every morning at 7 am</span></div>${sw('gl.ad',g.ad)}</div>
+<div class="row"><div class="t"><b>Pause if quality drops<span class="rec">Recommended</span></b><span>Send all calls back to staff if quality falls below 90% in a day</span></div>${sw('gl.ap',g.ap)}</div></div></div>${navBtns()}`},
+()=>S.launched?`<div class="card done-hero"><div class="ok">${ic.bigcheck}</div><h1>${esc(S.v.agent)} is scheduled to go live</h1><p class="lede" style="margin:0 auto 20px">Starting ${fwhen()}, ${esc(S.v.agent)} will answer ${S.gl.mode==='soft'?`up to ${S.gl.cap} calls a day (${RT[S.gl.route].toLowerCase()})`:`every call to ${esc(S.p.phone)}`}. Watch every call, its outcome and the full recording on your monitoring dashboard.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn p" data-mon="1">Open monitoring</button><button class="btn" data-goto="9" id="unlaunch">Back to summary</button></div></div>`:
 `<h1>Review and launch</h1><p class="lede">Place a test call before going live. Changes stay editable after launch.</p>
 <div class="stack-g"><div class="sumg">
 ${[[1,'Practice profile',[S.p.name,S.p.locs+' locations · '+S.p.providers,'Routing: '+({location:'by location',dept:'by department',single:'single queue'})[S.p.route]]],
@@ -510,11 +606,12 @@ ${[[1,'Practice profile',[S.p.name,S.p.locs+' locations · '+S.p.providers,'Rout
 [4,'Scheduling',[S.sc.appts.filter(a=>a.m==='ai').length+' visit types booked directly',S.sc.appts.filter(a=>a.m==='staff').length+' held for staff review',S.sc.window+'-day booking window']],
 [5,'Urgent triage',[S.tr.flags.length+' red-flag symptoms',({tech:'Triage technician',md:'Physician on duty',desk:'Front desk'})[S.tr.xfer]+' in hours',S.tr.after==='oncall'?'On-call page after hours':'Urgent voicemail after hours']],
 [6,'Integrations',[S.p.ehr+(S.ig.ehrw?' read & write':' not connected'),S.ig.elig?'Eligibility checks on':'Eligibility off',S.ig.phone]],
+[8,'Go-live plan',[S.gl.mode==='soft'?'Soft launch, up to '+S.gl.cap+' calls a day':'Full launch',fwhen(),S.gl.mode==='soft'?RT[S.gl.route]+(S.gl.ramp?', ramping weekly':''):'All calls from day one']],
 [7,'ModRepo',[S.assets.length+' assets, '+S.assets.reduce((t,a)=>t+(a.calls||0),0)+' recorded calls','Training readiness '+ready().pct+'% (deploy at '+NEED+'%)',ready().gaps.length?ready().gaps.length+' use cases need more assets':'All use cases trained']]].map(([g,t,l])=>`<div class="card"><h3><span style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">${t}<span class="status ${S.done[g]?'st-ok':'st-off'}">${S.done[g]?'Confirmed':'Not confirmed'}</span></span><button class="btn sm gh" data-goto="${g}">Edit</button></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
 <div class="card"><div class="cphead"><h2>Hear ${esc(S.v.agent)} before you launch</h2><button class="btn sm p" data-play>Play sample call</button></div><p class="sub">Sample calls follow your settings: ${esc(vo().n)} voice (${vo().d.toLowerCase()}), ${S.v.pace==='slow'?'measured':'standard'} pace, and your call types, scheduling and triage rules.</p><div class="fbar" style="margin-bottom:6px">${Object.entries(CPS).map(([k,v])=>`<button class="fchip" data-cp="${k}" aria-pressed="${S.cp.sc===k}">${v}</button>`).join('')}</div><div id="cpbox" class="cpbox" aria-live="polite"></div></div>
 <div class="card"><div class="row" style="border:0;flex-wrap:wrap"><div class="t"><b>Test line: (555) 019-4471</b><span>Call from any phone to hear ${esc(S.v.agent)} with these settings. Test calls never touch real patient records.</span></div><button class="btn" id="copytest">Copy number</button></div></div></div>
-${ready().ok?navBtns('Launch agent'):`<div class="blocked" style="margin-top:22px"><p>Training readiness is ${ready().pct}%. Add assets to ModRepo to reach ${NEED}% before launching.</p><button class="btn sm" data-goto="7">Open ModRepo</button></div><div class="nav"><button class="btn" data-go="back">Back</button><button class="btn p" disabled>Launch agent</button></div>`}`];
-const rail=()=>{if(S.intro)return`<h2>Results from practices like yours</h2><p class="sub o3" style="margin:-4px 0 0;font-size:15px">Ophthalmology customers, 90 days after go-live</p><div class="rstories">${STORIES.map(x=>`<div class="rs"><span class="seg">${x.seg}</span><b>${x.t}</b><p class="o1">${x.d}</p><div class="sm2 o2">${x.m.map(([a,c])=>`<div><strong>${a}</strong>${c}</div>`).join('')}</div></div>`).join('')}</div><p class="note">Practice results are illustrative sample data.</p>`;
+${ready().ok?navBtns(S.gl.mode==='soft'?'Schedule soft launch':'Schedule launch'):`<div class="blocked" style="margin-top:22px"><p>Training readiness is ${ready().pct}%. Add assets to ModRepo to reach ${NEED}% before launching.</p><button class="btn sm" data-goto="7">Open ModRepo</button></div><div class="nav"><button class="btn" data-go="back">Back</button><button class="btn p" disabled>${S.gl.mode==='soft'?'Schedule soft launch':'Schedule launch'}</button></div>`}`];
+const rail=()=>{if(S.mon)return MR();if(S.intro)return`<h2>Results from practices like yours</h2><p class="sub o3" style="margin:-4px 0 0;font-size:15px">Ophthalmology customers, 90 days after go-live</p><div class="rstories">${STORIES.map(x=>`<div class="rs"><span class="seg">${x.seg}</span><b>${x.t}</b><p class="o1">${x.d}</p><div class="sm2 o2">${x.m.map(([a,c])=>`<div><strong>${a}</strong>${c}</div>`).join('')}</div></div>`).join('')}</div><p class="note">Practice results are illustrative sample data.</p>`;
 const s=stat(),r=ready(),nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100),nx=STEPS.findIndex((_,k)=>!S.done[k]);
 return`<div class="card pin"><div class="rhead"><h2>Setup progress</h2><span class="rnum" style="font-size:26px">${op}%</span></div>
 <div class="segs" role="progressbar" aria-label="Overall setup progress" aria-valuenow="${op}" aria-valuemin="0" aria-valuemax="100">${STEPS.map((t,k)=>`<button data-goto="${k}" class="${S.done[k]||S.launched?'d':''} ${k===S.step?'c':''}" title="${t}" aria-label="${t}, ${S.done[k]||S.launched?'confirmed':'not confirmed'}"></button>`).join('')}</div><p class="pnext">${nd} of ${STEPS.length} confirmed${nx>=0&&!S.launched?` · Next: <b>${STEPS[nx]}</b>`:''}</p></div>
@@ -537,9 +634,88 @@ const STORIES=[
 {seg:'Cataract & refractive group · 4 locations, 14 providers',t:'Moved 3 front-desk staff to surgical coordination',d:'Post-op questions now get answers from approved scripts at any hour, and only true concerns reach the surgical team.',m:[['91%','calls resolved by the agent'],['12 days','from kickoff to go-live']]},
 {seg:'Glaucoma & medical retina practice · 2 locations',t:'Same-day refill handling instead of 2-day callbacks',d:'The agent collects drop, pharmacy and last-visit details, so technicians approve refills in one pass.',m:[['96%','refill calls with no staff phone time'],['−58%','repeat calls about refills']]},
 {seg:'Comprehensive & pediatric eye care · 1 location',t:'Booked new patients while the office was closed',d:'English and Spanish callers book exams in the evening and at weekends, and reminder calls cut empty slots.',m:[['42%','of new bookings made after hours'],['−31%','no-shows']]}];
+const dstr=n=>{const t=new Date();t.setDate(t.getDate()+n);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const nextMon=()=>{const t=new Date();let n=(8-t.getDay())%7||7;return dstr(n)};
+const ft=hm=>{const[h,m]=hm.split(':').map(Number);return`${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`};
+const fwhen=()=>{if(!S.gl.date)return'date to be set';const[y,m,d]=S.gl.date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+ft(S.gl.time||'08:00')};
+const r25=v=>Math.min(400,Math.round(v/25)*25);
+const rampOf=c=>{const a=[c,r25(c*1.75),r25(c*2.75)];return[...a.filter((v,i)=>i===0||v>a[i-1]),'All'].slice(0,4)};
+const RT={overflow:'After-hours and missed calls',types:'Routine call types',all:'Any call'};
+const GL0=()=>({mode:'soft',date:nextMon(),time:'08:00',cap:150,route:'overflow',ramp:1,au:1,ad:1,ap:1});
+S.gl=GL0();
+const NAMES=['Linda','James','Maria','Robert','Grace','Ahmed','Susan','Daniel','Patricia','Kevin'];
+const RL={sched:'Appointments booked',resched:'Rescheduled or cancelled',confirm:'Visits confirmed',optical:'Glasses & contacts status',refill:'Refills sent to clinic',postop:'Post-op questions answered',faq:'General questions answered',billing:'Billing questions handled',records:'Records requests taken'};
+const GRP={res:['Resolved','g-res','st-ok'],tr:['Transferred','g-tr','st-tr'],u:['Urgent','g-u','st-u'],h:['Hung up','g-h','st-off']};
+const fdur=x=>`${Math.floor(x/60)}:${String(Math.round(x%60)).padStart(2,'0')}`;
+const monData=()=>{let sd=17;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const[y,m,dd]=S.gl.date.split('-').map(Number),base=[412,436,401,388,372,64,38],soft=S.gl.mode==='soft',share=soft?{overflow:.4,types:.6,all:1}[S.gl.route]:1,rr=Math.min(.95,stat().pct/100);
+const days=base.map((b,i)=>{const dt=new Date(y,m-1,dd+i),wk=dt.getDay()%6!==0,n=Math.round(Math.min(soft?S.gl.cap:1e9,b*(wk?share:1))),u=Math.max(i%3===0?1:0,Math.round(n*.012)),h=Math.round(n*.02),res=Math.round((n-u-h)*(rr+(rnd()-.5)*.04));return{i,dt,wd:dt.toLocaleDateString('en-US',{weekday:'short'}),md:dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}),n,res,tr:n-u-h-res,u,h}});
+const xf=({tech:'our triage technician',md:'the physician on duty',desk:'our front desk team'})[S.tr.xfer],G=S.v.greet,ehr=S.p.ehr;
+const calls=[];const W=INTENTS.reduce((a,i)=>a+i.share,0);
+for(let i=0;i<28;i++){const di=6-Math.floor(i/4),d=days[di],mins=d.dt.getDay()%6===0?Math.round(540+rnd()*480):Math.round((S.gl.route==='overflow'&&soft?(rnd()<.5?1020+rnd()*180:450+rnd()*560):450+rnd()*600));
+const nm=NAMES[Math.floor(rnd()*NAMES.length)],num='··· '+String(1000+Math.floor(rnd()*9000));let it=null,kind,grp,out,L,sum,ic2=null,es=false;
+const flag=S.tr.flags.find(f=>/flash|floater/i.test(f))||S.tr.flags[0];
+if((i===2||i===19)&&flag){kind='urgent';grp='u';out='Urgent transfer';L=[['a',G],['c','I’ve had new flashes and a lot of floaters in my right eye since this morning.'],['a',`That can be serious, and I want you to speak with someone right away. I’m connecting you to ${xf} now. Please stay on the line.`],['s',`Red flag: ${flag} → warm transfer to ${xf}`],['c','Okay. Thank you.'],['a',`You’re being connected now. I’ve shared what you told me so you won’t need to repeat it.`]].concat(S.gl.au?[['s','Urgent alert texted to practice manager']]:[]);sum=`${nm} reported new flashes and floaters. ${S.v.agent} recognized a red flag and warm-transferred the call to ${xf} within seconds.`}
+else if(i===9){kind='hung';grp='h';out='Caller hung up';L=[['a',G],['c','Hi, um, I was calling about…'],['a','Take your time. Are you calling about an appointment?'],['s','Caller ended the call after 14 seconds']];sum='The caller hung up before stating a reason. No follow-up needed unless they call back.'}
+else if(i===5&&S.on.sched){kind='sched';it='sched';es=true;grp='res';out='Booked (Spanish)';L=[['s','Advanced Language Detection: Spanish'],['c','Hola, necesito una cita para un examen de la vista.'],['a','Con gusto. ¿Me puede dar su nombre y fecha de nacimiento?'],['c','Maria Lopez, 12 de mayo de 1959.'],['a','Gracias, María. Tengo el martes a las 9:40 am o el jueves a las 2:15 pm. ¿Cuál le queda mejor?'],['c','El jueves, por favor.'],['a','Listo, su cita es el jueves a las 2:15 pm. Le dilataremos los ojos, así que traiga a alguien que maneje. Le enviaré un recordatorio por texto.'],['s',`Appointment written to ${ehr}`]];sum='María called in Spanish. The agent switched languages automatically and booked a comprehensive eye exam for Thursday at 2:15 pm with a dilation reminder.'}
+else{let x=rnd()*W;it=INTENTS.find(t=>(x-=t.share)<=0)||INTENTS[0];it=it.id;const I=INTENTS.find(t=>t.id===it),on=S.on[it],ok=on&&rnd()<I.rate;kind=it;
+const tfer=why=>{grp='tr';out='Transferred to staff';L=[['a',G],['c',why],['a',`Let me connect you with our team, who can help with that. I’ve passed along what you told me.`],['s','Warm transfer with call summary · 26 s wait']];sum=`${nm} asked about ${I.n.toLowerCase()}. ${on?'The request needed staff judgment':'This call type is handled by staff'}, so the agent transferred the call with a summary.`};
+const asks={sched:'I need to book an eye exam.',resched:'I need to move my appointment next week.',confirm:'I’m calling to confirm my appointment tomorrow.',optical:'Are my new glasses ready?',refill:'I need a refill on my glaucoma drops.',postop:'I had cataract surgery yesterday and have a question.',faq:'What time do you close today?',billing:'I have a question about my bill.',records:'I need my records sent to my new doctor.'};
+if(!ok)tfer(asks[it]);else{grp='res';
+if(it==='sched'){const ap=S.sc.appts[Math.floor(rnd()*S.sc.appts.length)],vl=ap.n.toLowerCase();if(ap.m!=='ai'){grp='tr';out='Sent for staff review';L=[['a',G],['c',`I need to schedule a ${vl}.`],['a',`I can start that for you. ${ap.n}s are reviewed by our scheduling team first, so I’ve sent them your details. They’ll call you back today.`],['s','Task created for scheduling team']];sum=`${nm} asked for a ${vl}, which your rules hold for staff review. A scheduling task was created.`}else{out='Appointment booked';const dil=/comprehensive|diabetic|pediatric/i.test(ap.n);L=[['a',G],['c',`Hi, I need to book a ${vl}.`],['a','I can help with that. Can I have your name and date of birth?'],['c',`${nm} Carter, March 4th, 1958.`],['a',`Thank you, ${nm}. I have Tuesday at 9:40 am or Thursday at 2:15 pm. Which works better?`],['c','Thursday, please.'],['a',`You’re booked for Thursday at 2:15 pm.${dil?' Your eyes will be dilated, so please bring a driver.':''} I’ll text you a confirmation now.`],['c','Great, thanks.'],['s',`Appointment written to ${ehr}`]].concat(S.ig.sms?[['s','Confirmation text sent']]:[]);sum=`${nm} booked a ${vl} for Thursday at 2:15 pm.${dil?' Dilation reminder given.':''}`}}
+else if(it==='resched'){out='Rescheduled';L=[['a',G],['c',asks.resched],['a','I can help. I found your appointment on Wednesday at 10:20 am with Dr. Patel. What day works better?'],['c','Anything Friday morning?'],['a','I have Friday at 8:40 am. Should I move it?'],['c','Yes, please.'],['a',`Done. You’re now booked Friday at 8:40 am.${S.sc.waitlist?' I’ve offered your old time to the waitlist.':''}`],['s',`Appointment moved in ${ehr}`]];sum=`${nm} moved a Wednesday visit to Friday at 8:40 am.${S.sc.waitlist?' The freed slot went to the waitlist.':''}`}
+else if(it==='confirm'){out='Visit confirmed';L=[['a',G],['c',asks.confirm],['a','Can you confirm your date of birth?'],['c','July 9th, 1966.'],['a','Thank you. You’re confirmed for tomorrow at 1:30 pm. Your eyes will be dilated, so please bring a driver and your current glasses.'],['c','Will do, thanks.'],['s','Visit marked confirmed']];sum=`${nm} confirmed tomorrow’s 1:30 pm visit and got dilation and glasses reminders.`}
+else if(it==='optical'){out='Order status given';L=[['a',G],['c',asks.optical],['a','Let me check. Can you confirm your date of birth?'],['c','March 4th, 1958.'],['a','Thank you. Your progressive lenses arrived yesterday and are ready at the optical shop until 5 pm today.'],['c','Perfect.'],['s','Order status read from practice management system']];sum=`${nm} learned their glasses are ready for pickup.`}
+else if(it==='refill'){out='Refill sent to clinic';L=[['a',G],['c',asks.refill],['a','I can help. Which drop is it, and which pharmacy should we send it to?'],['c','Latanoprost, the CVS on Main Street.'],['a','Thank you. I’ve sent the request to our clinical team for approval, usually the same day. You’ll get a text once it’s sent.'],['s','Refill task sent to clinical queue']];sum=`${nm} requested a latanoprost refill to CVS on Main Street. A task went to the clinical queue.`}
+else if(it==='postop'){out='Post-op question answered';L=[['a',G],['c','I had cataract surgery yesterday. Do I still wear the shield at night?'],['a','Per your post-op instructions, wear the shield while sleeping for the first week and use your drops as listed on your sheet. If you notice pain or your vision gets worse, call us right away.'],['c','Okay, that helps. Thank you.'],['s','Answer taken from Cataract post-op instructions.pdf']];sum=`${nm} asked about the eye shield after cataract surgery and got the approved answer.`}
+else{out='Question answered';L=[['a',G],['c',asks[it]],['a',it==='faq'?`We’re open ${S.p.hours}. Would you like me to text you directions?`:'I can help with that. I’ll text you a secure link to finish it now.'],['c','No, that’s all. Thanks.']];sum=`${nm} asked: “${asks[it]}” The agent answered directly.`}}}
+let t=0;const st=[];L.forEach(([w,x])=>{st.push(t);if(w!=='s')t+=Math.max(1.6,x.split(/\s+/).length/2.5)+.4});
+calls.push({id:i,di,mins,num,nm,kind,it,grp,out,L,st,dur:t,sum,es,reason:kind==='urgent'?'Urgent symptom':kind==='hung'?'Unknown':kind==='sched'&&es?'New appointment (Spanish)':INTENTS.find(q=>q.id===it).n})}
+calls.sort((a,b)=>b.di-a.di||b.mins-a.mins);
+return{days,calls}};
+const fcall=(c,d)=>`${d.days[c.di].wd} ${ft(`${Math.floor(c.mins/60)}:${c.mins%60}`)}`;
+const ctable=d=>{const q=S.mf.q.trim().toLowerCase(),gm={All:0,Resolved:'res',Transferred:'tr',Urgent:'u','Hung up':'h'};const L2=d.calls.filter(c=>(S.mf.day<0||c.di===S.mf.day)&&(S.mf.f==='All'||c.grp===gm[S.mf.f])&&(!q||(c.reason+' '+c.out+' '+c.sum).toLowerCase().includes(q)));
+return L2.length?L2.map(c=>`<tr><td data-l="Time">${fcall(c,d)}</td><td data-l="Caller">Caller ${c.num}</td><td data-l="Reason">${esc(c.reason)}</td><td data-l="Outcome"><span class="status ${GRP[c.grp][2]}">${esc(c.out)}</span>${S.rev[c.id]?' <span class="rec">Reviewed</span>':''}</td><td data-l="Length">${fdur(c.dur)}</td><td data-l=""><button class="btn sm" data-listen="${c.id}">${ic.play}<span>Listen</span></button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No calls match these filters.</td></tr>`};
+const M=()=>{const d=monData(),D=S.mf.day<0?d.days:[d.days[S.mf.day]],sm=k=>D.reduce((a,x)=>a+x[k],0),n=sm('n'),res=sm('res'),tr=sm('tr'),u=sm('u'),h=sm('h');
+const on=INTENTS.filter(i=>S.on[i.id]),w=on.reduce((a,i)=>a+i.share*i.rate,0)||1,ob=on.map(i=>[RL[i.id],Math.round(res*i.share*i.rate/w),'g-res']).concat([['Transferred to staff',tr,'g-tr'],['Urgent escalations',u,'g-u'],['Caller hung up',h,'g-h']]);
+const booked=ob[0]&&on[0].id==='sched'?ob[0][1]:0,cs=d.calls.filter(c=>S.mf.day<0||c.di===S.mf.day),avg=cs.length?cs.reduce((a,c)=>a+c.dur,0)/cs.length:0;
+const soft=S.gl.mode==='soft',top=Math.max(...d.days.map(x=>x.n),soft?S.gl.cap:0)*1.08;
+return`<h1>Soft launch monitoring</h1><p class="lede">Every call ${esc(S.v.agent)} handles, what happened and the full recording. ${S.launched?`Live from ${fwhen()}.`:`Preview: go-live is planned for ${fwhen()}.`}</p>
+<div class="stack-g"><div class="ins">${ic.spark}<p>Showing a <b>simulated first week</b> built from your settings: ${soft?`${S.gl.cap} calls a day, ${RT[S.gl.route].toLowerCase()}`:'full launch'}. Change a setting and the numbers follow.</p></div>
+<div class="fbar"><button class="fchip" data-day="-1" aria-pressed="${S.mf.day<0}">All 7 days</button>${d.days.map(x=>`<button class="fchip" data-day="${x.i}" aria-pressed="${S.mf.day===x.i}">${x.wd} ${x.md}</button>`).join('')}</div>
+<div class="kpis"><div class="card"><b>${n.toLocaleString()}</b><span>calls handled</span></div><div class="card"><b>${n?Math.round(res/n*100):0}%</b><span>resolved by ${esc(S.v.agent)}</span></div><div class="card"><b>${tr}</b><span>transferred to staff</span></div><div class="card"><b>${u}</b><span>urgent escalations</span></div><div class="card"><b>${booked}</b><span>appointments booked</span></div><div class="card"><b>${fdur(avg)}</b><span>average call length</span></div></div>
+<div class="mgrid"><div class="card"><h2>Calls handled per day</h2><p class="sub" style="margin:0">Select a day to filter the dashboard.</p><div class="dwrap"><div class="dch">${d.days.map(x=>`<button class="dcol" data-day="${x.i}" aria-pressed="${S.mf.day===x.i}" aria-label="${x.wd} ${x.md}: ${x.n} calls" style="height:${x.n/top*100}%">${[['u','g-u'],['tr','g-tr'],['h','g-h'],['res','g-res']].map(([k,c])=>`<i class="${c}" style="height:${x.n?x[k]/x.n*100:0}%"></i>`).join('')}</button>`).join('')}</div>${soft?`<div class="capl" style="bottom:${S.gl.cap/top*100}%"><span>Daily limit ${S.gl.cap}</span></div>`:''}</div>
+<div class="dlab">${d.days.map(x=>`<span>${x.wd}<b>${x.n}</b></span>`).join('')}</div><div class="legend"><span><i class="g-res"></i>Resolved</span><span><i class="g-tr"></i>Transferred</span><span><i class="g-u"></i>Urgent</span><span><i class="g-h"></i>Hung up</span></div></div>
+<div class="card"><h2>Call outcomes</h2><p class="sub" style="margin:0 0 6px">${S.mf.day<0?'All 7 days':`${d.days[S.mf.day].wd} ${d.days[S.mf.day].md}`} · ${n} calls</p><div class="ob">${ob.map(([l,v,c])=>`<div><div class="l"><span>${l}</span><span>${v} · ${n?Math.round(v/n*100):0}%</span></div><div class="tr"><i class="${c}" style="width:${n?v/n*100:0}%"></i></div></div>`).join('')}</div></div></div>
+<div class="card"><div class="rhead"><h2>Calls</h2><span style="font-size:13px;color:var(--mute)">Recordings kept for callers who consented</span></div><div class="fbar" style="margin:10px 0">${['All','Resolved','Transferred','Urgent','Hung up'].map(f=>`<button class="fchip" data-mf="${f}" aria-pressed="${S.mf.f===f}">${f}</button>`).join('')}<input type="text" id="mf.q" placeholder="Search calls" aria-label="Search calls" value="${esc(S.mf.q)}"></div>
+<div class="scroll"><table class="stack ctab"><thead><tr><th>Time</th><th>Caller</th><th>Reason</th><th>Outcome</th><th>Length</th><th><span class="sr">Listen</span></th></tr></thead><tbody id="mtb">${ctable(d)}</tbody></table></div><p class="note" style="margin-top:10px">Sample calls from a simulated week. Callers are masked; transcripts and names are examples.</p></div></div>`};
+const MR=()=>{const d=monData(),T=d.days.reduce((a,x)=>({n:a.n+x.n,h:a.h+x.h}),{n:0,h:0}),q=T.n?Math.round((1-T.h/T.n-.01)*100):0,rev=d.calls.filter(c=>(c.grp==='u'||c.grp==='tr')&&!S.rev[c.id]).slice(0,4),soft=S.gl.mode==='soft',rp=rampOf(S.gl.cap);
+return`<div class="card pin"><div class="rhead"><h2>${soft?'Soft launch':'Launch'}</h2><span class="status ${S.launched?'st-ok':'st-off'}">${S.launched?'Scheduled':'Not scheduled'}</span></div><div class="rtop"><span class="rnum">${soft?S.gl.cap:'All'}</span><span>calls a day</span></div><p class="pnext">Starts <b>${fwhen()}</b>${soft&&S.gl.ramp&&rp[1]?` · week 2: ${rp[1]==='All'?'all calls':rp[1]+' a day'} if quality stays above 95%`:''}</p></div>
+<div class="card o3"><div class="rhead"><h2>Quality this week</h2><span class="status ${q>=95?'st-ok':'st-need'}">${q>=95?'On track':'Watch'}</span></div><div class="rtop"><span class="rnum">${q}%</span><span>handled correctly</span></div><div class="meter ${q>=95?'ok':''}"><i style="width:${q}%"></i><b style="left:95%"></b></div><div class="mlab"><span style="left:95%">Ramp-up bar 95%</span></div></div>
+<div class="card rimp"><div class="rhead"><h2>Needs review</h2><span style="font-size:13px;color:var(--mute)">${rev.length} call${rev.length===1?'':'s'}</span></div><div class="rvl">${rev.map((c,k)=>`<div class="rv ${k>1?'o2':''}"><span class="dot ${GRP[c.grp][1]}"></span><span><b>${esc(c.reason)}</b><small>${fcall(c,d)} · ${esc(c.out)}</small></span><button class="btn sm" data-listen="${c.id}">Listen</button></div>`).join('')||'<p class="pnext">Every flagged call has been reviewed.</p>'}</div></div>
+<p class="note o1">Sample data from a simulated first week.</p>`};
+let PL={c:null,i:0,on:0,tok:0,t0:0,sp:1,iv:null};
+const pvoice=(g,k)=>{try{const en=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)),m=/\bmale\b|daniel|alex|fred|david|mark|guy|tom|rishi|aaron|arthur|oliver/i;let pool=en.filter(x=>g==='m'?m.test(x.name):!m.test(x.name));if(!pool.length)pool=en;return pool[k%Math.max(1,pool.length)]||null}catch(e){return null}};
+const plTime=()=>{const c=PL.c;if(!c)return 0;const i=Math.min(PL.i,c.L.length-1),base=c.st[i]||0,nx=PL.i+1<c.st.length?c.st[PL.i+1]:c.dur;return PL.on?Math.min(nx,base+(Date.now()-PL.t0)/1000*PL.sp):PL.i>=c.L.length?c.dur:base};
+const plDraw=()=>{const c=PL.c;if(!c||!$('ptime'))return;const t=plTime();$('pfill').style.width=(c.dur?t/c.dur*100:0)+'%';$('ptime').textContent=`${fdur(t)} / ${fdur(c.dur)}`;const b=$('plbtn');b.innerHTML=(PL.on?ic.stop+'<span>Pause</span>':ic.play+`<span>${PL.i>=c.L.length?'Replay':PL.i>0?'Resume':'Play call'}</span>`);document.querySelectorAll('#mtx .ln').forEach(x=>x.classList.toggle('cur',+x.dataset.seek===PL.i&&PL.i<c.L.length))};
+const plStop=()=>{PL.tok++;PL.on=0;try{speechSynthesis.cancel()}catch(e){}clearInterval(PL.iv);plDraw()};
+const plNext=()=>{const c=PL.c;if(!PL.on)return;while(PL.i<c.L.length&&c.L[PL.i][0]==='s')PL.i++;if(PL.i>=c.L.length){plStop();return}
+const tok=++PL.tok,[w,x]=c.L[PL.i],dur=(c.st[PL.i+1]??c.dur)-c.st[PL.i];PL.t0=Date.now();plDraw();document.querySelector(`#mtx [data-seek="${PL.i}"]`)?.scrollIntoView({block:'nearest'});
+const adv=()=>{if(tok!==PL.tok)return;PL.i++;plNext()};const ss=window.speechSynthesis;
+if(ss&&window.SpeechSynthesisUtterance){try{ss.cancel();const u=new SpeechSynthesisUtterance(x),A=vo(),ag=w==='a';u.lang=c.es&&!/^(Okay|Thank)/.test(x)?'es-US':'en-US';const v=ag?pvoice(A.g,VOICES.indexOf(A)):pvoice(A.g==='f'?'m':'f',c.id);if(v&&u.lang==='en-US')u.voice=v;u.pitch=ag?A.pitch:1;u.rate=(ag?A.rate*(S.v.pace==='slow'?.9:1):1.02)*PL.sp;const t1=Date.now();u.onend=u.onerror=()=>setTimeout(adv,Math.max(250,dur*.8/PL.sp*1000-(Date.now()-t1)));ss.speak(u)}catch(e){}setTimeout(adv,(dur*2.2/PL.sp+3)*1000)}else setTimeout(adv,dur/PL.sp*1000)};
+const plPlay=()=>{const c=PL.c;if(PL.on){const t=plTime();plStop();return}if(PL.i>=c.L.length)PL.i=0;PL.on=1;clearInterval(PL.iv);PL.iv=setInterval(plDraw,200);plNext()};
+const closeCall=()=>{plStop();$('modal')?.remove();PL.c=null;PL.ret?.focus()};
+const openCall=id=>{const d=monData(),c=d.calls.find(x=>x.id==id);if(!c)return;closeCall();PL={c,i:0,on:0,tok:0,t0:0,sp:1,iv:null,ret:document.activeElement};
+const m=document.createElement('div');m.className='mback';m.id='modal';m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtt"><div class="mh"><div><h2 id="mtt">${esc(c.reason)}</h2><p class="sub" style="margin:0">${fcall(c,d)} · Caller ${c.num} · ${fdur(c.dur)}</p></div><span class="status ${GRP[c.grp][2]}">${esc(c.out)}</span><button class="mx" data-mclose aria-label="Close call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="player"><button class="btn p" id="plbtn" data-pl>${ic.play}<span>Play call</span></button><div class="ptrack" aria-hidden="true"><i id="pfill"></i></div><span id="ptime">0:00 / ${fdur(c.dur)}</span><select id="pspeed" aria-label="Playback speed"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+<div class="mbody"><div class="msum"><b>AI summary</b><p>${esc(c.sum)}</p>${c.L.some(l=>l[0]==='s')?`<ul>${c.L.filter(l=>l[0]==='s').map(l=>`<li>${esc(l[1])}</li>`).join('')}</ul>`:''}</div>
+<div class="mtx" id="mtx">${c.L.map(([w,x],k)=>w==='s'?`<div class="ev">${fdur(c.st[k])} · ${esc(x)}</div>`:`<button class="ln ${w}" data-seek="${k}"><span class="ts">${fdur(c.st[k])}</span><b>${w==='a'?esc(S.v.agent):'Caller'}</b><span>${esc(x)}</span></button>`).join('')}</div></div>
+<div class="mf"><button class="btn" data-rev="${c.id}">${S.rev[c.id]?'Reviewed':'Mark reviewed'}</button>${c.it?`<button class="btn" data-tomr="${c.id}">Add to ModRepo as a training example</button>`:''}</div></div>`;
+m.addEventListener('click',e=>{if(e.target===m)closeCall()});document.body.appendChild(m);plDraw();$('plbtn').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal'))closeCall()});
 const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section class="hero"><div><span class="own"><i></i>Welcome to ModVoice</span>
 <h1 class="hh">Congratulations, ${esc(S.p.name)}. Your ModVoice agent is on its way.</h1>
-<p>In the next 9 steps you'll set up an agent that answers every call, books visits straight into ${esc(S.p.ehr)}, keeps your ModRepo growing and hands urgent eye symptoms to your team right away. We've preselected what works for ophthalmology practices, so most of setup is a quick review.</p>
+<p>In the next ${STEPS.length} steps you'll set up an agent that answers every call, books visits straight into ${esc(S.p.ehr)}, keeps your ModRepo growing and hands urgent eye symptoms to your team right away. We've preselected what works for ophthalmology practices, so most of setup is a quick review.</p>
 <div class="cta"><button class="btn p lg" data-start>${S.done.some(Boolean)||S.step>0?'Continue setup':'Start setup'}</button><span>About 25 minutes · Saved as you go</span></div></div>
 <div class="chart"><h2>Calls reaching the front desk each week</h2><p class="sub" style="margin:0">Ophthalmology practices on ModVoice, median of the network</p>
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px"><div class="big">−87%</div><span style="color:var(--mute);font-size:14px">${WK[0].toLocaleString()} → ${WK[WK.length-1]} calls by week 12</span></div>
@@ -553,11 +729,11 @@ const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section clas
 <div class="card go2"><h2>Ready when you are</h2><p>Start with your specialty. You can leave and come back at any point.</p><button class="btn lg" data-start>${S.done.some(Boolean)||S.step>0?'Continue setup':'Start setup'}</button></div></div>
 <p class="note" style="margin-top:0">Network figures are illustrative sample data for this prototype.</p></div>`};
 const render=()=>{
-$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro?'on':''}" ${S.intro?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
+$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro&&!S.mon?'on':''}" ${S.intro&&!S.mon?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro&&!S.mon,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
 const pct=S.intro?'3%':((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;
 const nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100);$('mobbar').style.width=op+'%';
-$('prog').textContent=S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.intro?'Welcome':STEPS[S.step];$('mobp').textContent=(S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
-const rs=$('rail').scrollTop;$('view').innerHTML=S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;fit();drawCP();
+$('prog').textContent=S.mon?'Soft launch monitoring':S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.mon?'Monitoring':S.intro?'Welcome':STEPS[S.step];$('monbtn').toggleAttribute('aria-current',!!S.mon);if(S.mon)$('monbtn').setAttribute('aria-current','page');$('mobp').textContent=(S.mon?'Monitoring':S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
+const rs=$('rail').scrollTop;$('view').innerHTML=S.mon?M():S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;fit();drawCP();
 const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
 let saying=null;
@@ -607,11 +783,21 @@ $('chat').addEventListener('keydown',e=>{if(e.key==='Escape')copen(false)});
 $('chatf').addEventListener('submit',e=>{e.preventDefault();const v=$('chatin').value;$('chatin').value='';csend(v)});
 $('chatq').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.stopPropagation();csend(b.dataset.q)}});
 let tt;const toast=(m,undo)=>{document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`<span></span>${undo?'<button>Undo</button>':''}`;d.firstChild.textContent=m;if(undo)d.querySelector('button').onclick=()=>{undo();d.remove()};document.body.appendChild(d);tt=setTimeout(()=>d.remove(),5000)};
-const go=k=>{stopSay();S.intro=0;S.step=Math.max(0,Math.min(STEPS.length-1,k));render();setY(0);const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
-const reset=k=>{if(k==1)S.p.route='location';if(k==2)Object.assign(S.v,{voice:'warm',pace:'slow'});if(k==3)INTENTS.forEach(i=>S.on[i.id]=!!i.rec);if(k==4)Object.assign(S.sc,{direct:1,waitlist:1,remind:1,newpt:1,window:'90',appts:APPTS.map(a=>({...a}))});if(k==5)Object.assign(S.tr,{flags:[...REDFLAGS],xfer:'tech',after:'oncall'});if(k==6)Object.assign(S.ig,{ehrw:1,pm:1,elig:1,sms:1});render()};
+const go=k=>{stopSay();closeCall();S.intro=0;S.mon=0;S.step=Math.max(0,Math.min(STEPS.length-1,k));render();setY(0);const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const reset=k=>{if(k==1)S.p.route='location';if(k==2)Object.assign(S.v,{voice:'warm',pace:'slow'});if(k==3)INTENTS.forEach(i=>S.on[i.id]=!!i.rec);if(k==4)Object.assign(S.sc,{direct:1,waitlist:1,remind:1,newpt:1,window:'90',appts:APPTS.map(a=>({...a}))});if(k==5)Object.assign(S.tr,{flags:[...REDFLAGS],xfer:'tech',after:'oncall'});if(k==8)S.gl={...GL0(),date:S.gl.date,time:S.gl.time};if(k==6)Object.assign(S.ig,{ehrw:1,pm:1,elig:1,sms:1});render()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.dataset.spec!==undefined){if(t.getAttribute('aria-disabled')==='true')return;S.spec=t.dataset.spec;render();return}
-if(t.dataset.intro){S.intro=1;S.launched=false;render();setY(0);return}
+if(t.dataset.intro){closeCall();S.intro=1;S.mon=0;S.launched=false;render();setY(0);return}
+if(t.dataset.mon){closeCall();stopSay();S.mon=1;render();setY(0);return}
+if(t.dataset.listen!==undefined){openCall(t.dataset.listen);return}
+if(t.dataset.mclose!==undefined){closeCall();return}
+if(t.dataset.pl!==undefined){plPlay();return}
+if(t.dataset.seek!==undefined){const was=PL.on;plStop();PL.i=+t.dataset.seek;if(was)plPlay();else plDraw();return}
+if(t.dataset.rev){S.rev[t.dataset.rev]=1;t.textContent='Reviewed';const sy=getY();render();setY(sy);toast('Marked as reviewed');return}
+if(t.dataset.tomr){const c=monData().calls.find(x=>x.id==t.dataset.tomr);if(c&&c.it){addAsset(`Call recording: ${c.reason}`,'Call recordings',c.it,1);toast('Added to ModRepo as a training example')}return}
+if(t.dataset.day!==undefined){S.mf.day=+t.dataset.day;keep();return}
+if(t.dataset.mf){S.mf.f=t.dataset.mf;keep();return}
+if(t.dataset.cap){S.gl.cap=+t.dataset.cap;keep();return}
 if(t.dataset.say){e.preventDefault();say(t.dataset.say);return}
 if(t.dataset.play!==undefined){playCP();return}
 if(t.dataset.cp){clearInterval(cpT);S.cp.sc=t.dataset.cp;S.cp.n=99;keep();return}
@@ -627,11 +813,11 @@ if(t.dataset.rmasset){const k=S.assets.findIndex(a=>a.id==t.dataset.rmasset);con
 if(t.dataset.upfor){S.up.uc=t.dataset.upfor;keep();$('library').scrollIntoView({behavior:'smooth'});$('up.file').focus({preventScroll:true});return}
 if(t.dataset.sugg){const [n,l,c]=SUGG[t.dataset.sugg];addAsset(n,l,t.dataset.sugg,c);toast(`Added ${n}`);return}
 if(t.id==='copytest'){navigator.clipboard?.writeText('(555) 019-4471').then(()=>{t.textContent='Copied'},()=>{t.textContent='(555) 019-4471'})}});
-document.addEventListener('change',e=>{const t=e.target,id=t.id||'',[a,b]=id.split('.');
-if(t.name==='route')S.p.route=t.value;else if(t.name==='voice')S.v.voice=t.value;else if(t.name==='pace')S.v.pace=t.value;else if(t.name==='xfer')S.tr.xfer=t.value;else if(t.name==='after')S.tr.after=t.value;
+document.addEventListener('change',e=>{const t=e.target,id=t.id||'',[a,b]=id.split('.');if(id==='pspeed'){PL.sp=+t.value;if(PL.on){plStop();plPlay()}return}if(a==='gl'){S.gl[b]=t.type==='checkbox'?(t.checked?1:0):b==='cap'?+t.value:t.value;const sy=getY();render();setY(sy);document.getElementById(id)?.focus({preventScroll:true});return}
+if(t.name==='route')S.p.route=t.value;else if(t.name==='voice')S.v.voice=t.value;else if(t.name==='pace')S.v.pace=t.value;else if(t.name==='xfer')S.tr.xfer=t.value;else if(t.name==='after')S.tr.after=t.value;else if(t.name==='glmode')S.gl.mode=t.value;else if(t.name==='glroute')S.gl.route=t.value;
 else if(a==='in')S.on[b]=t.checked;else if(a==='lang')S.v.lang[b]=t.checked?1:0;else if(a==='sc')S.sc[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ig')S.ig[b]=t.type==='checkbox'?(t.checked?1:0):t.value;else if(a==='ap')S.sc.appts[+b].m=t.value;else if(a==='p'&&b==='ehr')S.p.ehr=t.value;else if(a==='as'){const x=S.assets.find(z=>z.id==b);if(x)x.l=t.value}else if(a==='up'){if(b!=='file')S.up[b]=t.value;return}else return;
 const sy=getY();render();setY(sy);const el=document.getElementById(id)||document.querySelector(`[name="${t.name}"][value="${t.value}"]`);el?.focus({preventScroll:true})});
-document.addEventListener('input',e=>{const t=e.target,[a,b]=(t.id||'').split('.');if(a==='al'){S.al.q=t.value;$('alist').innerHTML=assetList();return}if(a==='p'&&b!=='ehr')S.p[b]=t.value;else if(a==='v')S.v[b]=t.value;else return;$('rail').innerHTML=rail();
+document.addEventListener('input',e=>{const t=e.target,[a,b]=(t.id||'').split('.');if(a==='gl'&&b==='cap'){S.gl.cap=+t.value;$('capv').textContent=t.value;$('cappct').textContent=Math.round(t.value/410*100)+'%';return}if(a==='mf'){S.mf.q=t.value;$('mtb').innerHTML=ctable(monData());return}if(a==='al'){S.al.q=t.value;$('alist').innerHTML=assetList();return}if(a==='p'&&b!=='ehr')S.p[b]=t.value;else if(a==='v')S.v[b]=t.value;else return;$('rail').innerHTML=rail();
 const n=document.querySelector('.cust b');if(n&&b==='name')n.textContent=t.value});
 render();
 }
