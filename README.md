@@ -24,13 +24,13 @@ Each setup step has a recommendation note ("73% of ophthalmologists in our netwo
 
 ## Layout and navigation
 
-- On desktop the middle section scrolls on its own while a fixed panel on the right stays in view: practice results on the welcome page, and training readiness plus projected impact on every setup step.
+- On desktop the middle section scrolls on its own while a fixed, non-scrolling panel on the right stays in view: practice results on the welcome page, and training readiness plus projected impact on every setup step.
 - Any step can be opened at any time from the sidebar. A step gets its checkmark only when the user presses **Confirm**, and the overall setup progress bar sits next to *Autosaved*.
 - **Review & launch** includes a playable sample call (glasses order, booking an exam, urgent symptom) that follows the user's settings.
 
 ## Test chat
 
-A chat button in the bottom-right corner of every page opens a text chat with the agent. Its replies follow the user's current settings: call types on or off, how each visit type is booked, red-flag symptoms and transfer target, the 911 safeguard, ModRepo training gaps and Advanced Language Detection (try writing in Spanish). Suggested messages sit above the input.
+A **Demo your Voice Agent** button in the bottom-left corner of every page opens a text chat with the agent. Its replies follow the user's current settings: call types on or off, how each visit type is booked, red-flag symptoms and transfer target, the 911 safeguard, ModRepo training gaps and Advanced Language Detection (try writing in Spanish). Suggested messages sit above the input.
 
 ## Sample data
 
