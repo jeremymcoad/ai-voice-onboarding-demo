@@ -52,9 +52,6 @@ aside.side{color:var(--ink);padding:24px 14px 92px;display:flex;flex-direction:c
 .body{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,460px);flex:1;min-height:0}
 main{padding:24px max(2.4vw,16px) 36px;min-width:0}
 #view{max-width:980px;margin:0 auto}
-.ovp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap}
-.ovp b{color:var(--ink);font-weight:600}
-.ovp .bar{width:clamp(90px,10vw,160px);margin:0}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;color:var(--ink)}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
 h1{font-size:clamp(24px,2.4vw,30px);font-weight:600;line-height:1.15;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
@@ -201,27 +198,41 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .blocked{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ambt);color:var(--amberd);border-radius:12px;padding:12px 14px;font-size:15px}
 .blocked p{margin:0;flex:1 1 240px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.rail .card{padding:14px 16px}
-.rail .rhead h2,.rail .card>h2{font-size:16px}
-.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px}
-.rnum{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}
-.rail .meter{margin:6px 0 4px}
-.rail .mlab{height:16px;font-size:12px}
-.rail .kv{margin-top:10px;gap:8px}
-.rail .kv div{padding:6px 10px}
-.rail .kv b{font-size:18px}
-.rail .mix{margin-top:10px;gap:4px}
-.rail .mix .l{font-size:12px}
-.rail .mix .tr{height:6px;margin-top:2px}
-.rail .note{margin:0;font-size:12px}
-.rs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.rs .seg{font-size:12px}
-.rs b{display:block;font-size:15px;line-height:1.3;margin:4px 0 8px}
-.rs .sm2{margin-top:0;gap:6px}
-.rs .sm2 div{padding:6px 8px;font-size:12px}
-.rs .sm2 strong{font-size:19px}
-@media(min-width:1101px) and (max-height:820px){.rail .mix{display:none}.rail .kv{margin-top:8px}}
-@media(min-width:1101px) and (max-height:760px){.rs .sm2{display:none}}
+.rail .card{padding:18px 20px}
+.rail .rhead h2,.rail .card>h2{font-size:18px}
+.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
+.rtop span{font-size:14px;color:var(--mute)}
+.rtop .rnum{font-size:38px;color:var(--ink)}
+.rnum{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:700;line-height:1.05}
+.rail .meter{margin:10px 0 6px}
+.rail .mlab{height:18px;font-size:13px}
+.rail .kv{margin-top:14px;gap:10px}
+.rail .kv div{padding:10px 12px}
+.rail .kv b{font-size:24px}
+.rail .kv span{font-size:14px}
+.rimp{flex:1 0 auto;display:flex;flex-direction:column}
+.rail .mix{flex:1;margin-top:14px;gap:8px;justify-content:space-evenly}
+.rail .mix .l{font-size:14px}
+.rail .mix .tr{height:8px;margin-top:3px}
+.rail .note{margin:0;font-size:13px}
+.pin .rnum{font-size:34px}
+.segs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:10px 0}
+.segs button{all:unset;cursor:pointer;height:12px;border-radius:4px;background:color-mix(in srgb,var(--leaf) 16%,transparent)}
+.segs button.d{background:var(--leaf)}
+.segs button.c{outline:2px solid var(--leaf);outline-offset:2px}
+.segs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pnext{margin:0;font-size:14px;color:var(--mute)}
+.pnext b{color:var(--ink);font-weight:600}
+.rstories{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.rs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.rs .seg{font-size:13px}
+.rs b{display:block;font-size:17px;line-height:1.3;margin:6px 0 6px}
+.rs p{margin:0 0 10px;font-size:14px;color:var(--mute);line-height:1.45}
+.rs .sm2{margin-top:0;gap:8px}
+.rs .sm2 div{padding:8px 10px;font-size:13px}
+.rs .sm2 strong{font-size:24px}
+.rail.f1 .o1,.rail.f2 .o1,.rail.f3 .o1,.rail.f3 .o2,.rail.f4 .o1,.rail.f4 .o2,.rail.f4 .o3{display:none}
+.rail.f2 .mix{gap:2px;margin-top:10px}.rail.f2 .mix .l{font-size:13px}.rail.f2 .mix .tr{height:5px;margin-top:2px}.rail.f2 .kv{margin-top:10px}.rail.f2 .kv div{padding:6px 10px}.rail.f2 .kv b{font-size:20px}.rail.f2 .card{padding:14px 18px}.rail.f2 .meter{margin:8px 0 4px}
 .fab{position:fixed;left:14px;bottom:18px;z-index:20;width:222px;min-height:56px;border-radius:14px;border:0;background:var(--leaf);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;cursor:pointer;white-space:nowrap;font:600 14px/1.2 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 8px 24px rgba(80,60,200,.3)}
 .fab .fi2{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
 .fab small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
@@ -315,7 +326,7 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .mrp b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .mobsteps{display:none}
 @media(min-width:1101px){.app{height:100vh;overflow:hidden}.wrap{height:calc(100vh - 28px)}main{overflow-y:auto;overscroll-behavior:contain}.rail{overflow:hidden}}
-@media(max-width:1100px){.body{display:block}.rail{border-left:0;border-top:1px solid var(--line)}.ovp span{display:none}}
+@media(max-width:1100px){.body{display:block}.rail{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}aside.side{display:none}.wrap{margin:0;border-radius:0;border:0;min-height:100%}.mobsteps{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}.mobsteps .brand{font-size:15px;padding:0}.mobsteps p{margin:8px 0 0;font-size:14px;color:var(--mute)}.top{display:none}}
 @media(max-width:600px){.mrp{grid-template-columns:minmax(0,1fr)}.own{margin-left:0}.upl{grid-template-columns:minmax(0,1fr)}.asset{grid-template-columns:minmax(0,1fr) auto}.asset .fi{display:none}.aisum{grid-column:1/-1}.fields,.sumg{grid-template-columns:minmax(0,1fr)}.ins{flex-wrap:wrap}.ins .act{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
 </style>
@@ -332,7 +343,7 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
   <div class="wrap">
     <div class="mobsteps"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>ModVoice Onboarding</div><p id="mobp">Step 1 of 9</p><div class="bar"><i id="mobbar"></i></div></div>
     <header class="top"><span class="crumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Home"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span aria-hidden="true">›</span>Onboarding<span aria-hidden="true">›</span><b id="crumb">Specialty</b></span>
-      <span class="topr"><div class="ovp"><span>Setup progress</span><div class="bar" role="progressbar" aria-label="Overall setup progress" id="ovbar"><i id="ovb"></i></div><b id="ovt">0 of 9</b></div><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
+      <span class="topr"><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
     <div class="body">
       <main id="center"><section id="view" aria-live="polite"></section></main>
       <aside class="rail" id="rail" aria-label="Practice insights"></aside>
@@ -503,12 +514,17 @@ ${[[1,'Practice profile',[S.p.name,S.p.locs+' locations · '+S.p.providers,'Rout
 <div class="card"><div class="cphead"><h2>Hear ${esc(S.v.agent)} before you launch</h2><button class="btn sm p" data-play>Play sample call</button></div><p class="sub">Sample calls follow your settings: ${esc(vo().n)} voice (${vo().d.toLowerCase()}), ${S.v.pace==='slow'?'measured':'standard'} pace, and your call types, scheduling and triage rules.</p><div class="fbar" style="margin-bottom:6px">${Object.entries(CPS).map(([k,v])=>`<button class="fchip" data-cp="${k}" aria-pressed="${S.cp.sc===k}">${v}</button>`).join('')}</div><div id="cpbox" class="cpbox" aria-live="polite"></div></div>
 <div class="card"><div class="row" style="border:0;flex-wrap:wrap"><div class="t"><b>Test line: (555) 019-4471</b><span>Call from any phone to hear ${esc(S.v.agent)} with these settings. Test calls never touch real patient records.</span></div><button class="btn" id="copytest">Copy number</button></div></div></div>
 ${ready().ok?navBtns('Launch agent'):`<div class="blocked" style="margin-top:22px"><p>Training readiness is ${ready().pct}%. Add assets to ModRepo to reach ${NEED}% before launching.</p><button class="btn sm" data-goto="7">Open ModRepo</button></div><div class="nav"><button class="btn" data-go="back">Back</button><button class="btn p" disabled>Launch agent</button></div>`}`];
-const rail=()=>{if(S.intro)return`<h2>Results from practices like yours</h2><p class="sub" style="margin:-6px 0 0">Ophthalmology customers, 90 days after go-live</p>${STORIES.map(x=>`<div class="rs"><span class="seg">${x.seg}</span><b>${x.t}</b><div class="sm2">${x.m.map(([a,c])=>`<div><strong>${a}</strong>${c}</div>`).join('')}</div></div>`).join('')}<p class="note">Practice results are illustrative sample data.</p>`;
-const s=stat(),r=ready();return`<div class="card"><div class="rhead"><h2>Training readiness</h2><span class="status ${r.ok?'st-ok':'st-need'}">${r.ok?'Ready':'Not ready'}</span></div><div class="rtop"><span class="rnum">${r.pct}%</span>${S.step!==7&&r.gaps.length?`<button class="btn sm gh" data-goto="7" style="padding:0;min-height:28px">${r.gaps.length} use case${r.gaps.length===1?'':'s'} need assets</button>`:''}</div>${meter(r)}</div>
-<div class="card"><div class="rhead"><h2>Projected impact</h2><span style="font-size:12px;color:var(--mute)">${WEEKLY.toLocaleString()} calls/week</span></div><div class="rtop"><span class="rnum">${s.pct}%</span><span style="font-size:13px;color:var(--mute)">resolved without staff</span></div>
-<div class="kv"><div><b>${s.calls.toLocaleString()}</b><span>calls / week</span></div><div><b>${s.hrs} hrs</b><span>staff time saved</span></div></div>
-<div class="mix">${s.rows.map(r=>`<div class="${r.onv?'':'off'}"><div class="l"><span>${r.n}</span><span class="v">${r.onv?r.pct:0}%</span></div><div class="tr"><i style="width:${(r.onv?r.pct:0)/31*100}%"></i></div></div>`).join('')}</div></div>
-<p class="note">Figures are illustrative sample data.</p>`};
+const rail=()=>{if(S.intro)return`<h2>Results from practices like yours</h2><p class="sub o3" style="margin:-4px 0 0;font-size:15px">Ophthalmology customers, 90 days after go-live</p><div class="rstories">${STORIES.map(x=>`<div class="rs"><span class="seg">${x.seg}</span><b>${x.t}</b><p class="o1">${x.d}</p><div class="sm2 o2">${x.m.map(([a,c])=>`<div><strong>${a}</strong>${c}</div>`).join('')}</div></div>`).join('')}</div><p class="note">Practice results are illustrative sample data.</p>`;
+const s=stat(),r=ready(),nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100),nx=STEPS.findIndex((_,k)=>!S.done[k]);
+return`<div class="card pin"><div class="rhead"><h2>Setup progress</h2><span class="rnum" style="font-size:26px">${op}%</span></div>
+<div class="segs" role="progressbar" aria-label="Overall setup progress" aria-valuenow="${op}" aria-valuemin="0" aria-valuemax="100">${STEPS.map((t,k)=>`<button data-goto="${k}" class="${S.done[k]||S.launched?'d':''} ${k===S.step?'c':''}" title="${t}" aria-label="${t}, ${S.done[k]||S.launched?'confirmed':'not confirmed'}"></button>`).join('')}</div><p class="pnext">${nd} of ${STEPS.length} confirmed${nx>=0&&!S.launched?` · Next: <b>${STEPS[nx]}</b>`:''}</p></div>
+<div class="card"><div class="rhead"><h2>Training readiness</h2><span class="status ${r.ok?'st-ok':'st-need'}">${r.ok?'Ready':'Not ready'}</span></div><div class="rtop"><span class="rnum">${r.pct}%</span>${S.step!==7&&r.gaps.length?`<button class="btn sm gh" data-goto="7" style="padding:0;min-height:30px;font-size:14px">${r.gaps.length} use case${r.gaps.length===1?'':'s'} need assets</button>`:''}</div>${meter(r)}</div>
+<div class="card rimp"><div class="rhead"><h2>Projected impact</h2><span style="font-size:13px;color:var(--mute)">${WEEKLY.toLocaleString()} calls/week</span></div><div class="rtop"><span class="rnum">${s.pct}%</span><span>resolved without staff</span></div>
+<div class="kv o3"><div><b>${s.calls.toLocaleString()}</b><span>calls / week</span></div><div><b>${s.hrs} hrs</b><span>staff time saved</span></div></div>
+<div class="mix o2">${s.rows.filter(r=>r.onv).map(r=>`<div class="${r.onv?'':'off'}"><div class="l"><span>${r.n}</span><span class="v">${r.onv?r.pct:0}%</span></div><div class="tr"><i style="width:${(r.onv?r.pct:0)/31*100}%"></i></div></div>`).join('')}</div></div>
+<p class="note o1">Figures are illustrative sample data.</p>`};
+const fit=()=>{const r=$('rail');const F=['f1','f2','f3','f4'];r.classList.remove(...F);if(!wide())return;for(const c of F){if(r.scrollHeight<=r.clientHeight+1)break;r.classList.remove(...F);r.classList.add(c)}};
+addEventListener('resize',()=>fit());
 const CPS={optical:'Glasses order',book:'Book an exam',urgent:'Urgent symptom'};
 const cpLines=sc=>{const ag=S.v.agent,g=[['a',S.v.greet]],xf=({tech:'our triage technician',md:'the physician on duty',desk:'our front desk team'})[S.tr.xfer];
 if(sc==='optical')return g.concat([['c','Hi, are my new glasses ready to pick up?'],['a','I can check that. Can you tell me your date of birth?'],['c','March 4th, 1958.'],['a',S.on.optical?'Thank you. Your progressive lenses arrived yesterday and are ready at the optical shop. It’s open until 5 today. Would you like me to text you the address?':'Thank you. Let me connect you with our optical team, who can check on that for you.']]);
@@ -539,9 +555,9 @@ const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section clas
 const render=()=>{
 $('steps').innerHTML=`<li><button data-intro="1" class="${S.intro?'on':''}" ${S.intro?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
 const pct=S.intro?'3%':((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;
-const nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100);$('ovb').style.width=op+'%';$('mobbar').style.width=op+'%';$('ovt').textContent=`${nd} of ${STEPS.length}`;$('ovbar').setAttribute('aria-valuenow',op);
+const nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100);$('mobbar').style.width=op+'%';
 $('prog').textContent=S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.intro?'Welcome':STEPS[S.step];$('mobp').textContent=(S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
-const rs=$('rail').scrollTop;$('view').innerHTML=S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;drawCP();
+const rs=$('rail').scrollTop;$('view').innerHTML=S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;fit();drawCP();
 const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
 let saying=null;
