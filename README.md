@@ -15,7 +15,8 @@ Open `index.html` in a browser. It's a single file with no build step and no dep
 5. **Scheduling rules**: per visit type, whether the agent books directly or staff review first, plus waitlist, reminders and booking window.
 6. **Urgent triage**: red-flag symptoms that trigger an immediate human transfer, after-hours routing and a 911 safeguard.
 7. **Integrations**: EHR read/write, optical order status, eligibility, texting, phone connection.
-8. **Review & launch**: summary with edit links, test line, launch confirmation.
+8. **Asset library**: upload, label, search, filter and remove training assets (call recordings, scripts, policies, SOPs, FAQs, scheduling templates). Each asset shows its upload date and an AI summary of what it teaches the agent. A training readiness bar shows progress toward the 90% deploy threshold, and each enabled use case shows whether it is trained or needs more assets, with what to add.
+9. **Review & launch**: summary with edit links, test line and launch confirmation. Launch stays locked until training readiness reaches 90%.
 
 Each setup step has a recommendation note ("73% of ophthalmologists in our network...") and a "Reset to recommended" button. A side panel projects the share of calls resolved without staff and updates as settings change.
 
