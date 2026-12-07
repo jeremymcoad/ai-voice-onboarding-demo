@@ -30,6 +30,8 @@ aside.side{color:var(--ink);padding:24px 14px 92px;display:flex;flex-direction:c
 .cust{background:color-mix(in srgb,var(--panel) 65%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
 .cust b{display:block;font-size:14px}
 .cust span{color:var(--mute);font-size:13px}
+.sdash{margin-top:6px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.sdash .n{border:0;background:var(--tint);color:var(--leafd)}
 .slab{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em;padding:0 8px;margin-bottom:-10px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .steps button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);min-height:42px}
@@ -274,6 +276,14 @@ input[type=date],input[type=time]{font-size:16px;padding:10px 12px;border-radius
 .ln.c b{color:var(--teald)}
 .ln.a b{color:var(--leafd)}
 .ev{font-size:12px;font-weight:600;color:var(--teald);background:var(--tealt);border-radius:999px;padding:3px 10px;align-self:flex-start;margin:2px 0 2px 60px}
+.cfm{width:min(460px,100%)}
+.cfmb{padding:24px 24px 8px}
+.cfmb h2{margin:12px 0 6px}
+.cfmb p{margin:0 0 8px;font-size:16px;line-height:1.5}
+.cfms{color:var(--mute);font-size:14px!important}
+.cfmi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ambt);color:var(--amberd)}
+.cfmf{justify-content:flex-end;border-top:0;padding:12px 24px 20px}
+.btn.p.warnb{background:var(--amberd);border-color:var(--amberd);color:#fff}
 .mf{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 @media(max-width:600px){.ln{grid-template-columns:40px minmax(0,1fr)}.ln b{display:none}.ev{margin-left:0}.ramp{height:120px}}
 .rail .card{padding:18px 20px}
@@ -416,12 +426,13 @@ input[type=date],input[type=time]{font-size:16px;padding:10px 12px;border-radius
     <div class="cust"><b>Shafer Vision Institute</b><span>Customer workspace · Go-live setup</span></div>
     <div class="slab">ONBOARDING</div>
     <ol class="steps" id="steps"></ol>
+    <ol class="steps sdash" id="steps2"></ol>
     <div class="sidefoot"><span id="prog">Step 1 of 9</span><div class="bar"><i id="progbar"></i></div></div>
   </aside>
   <div class="wrap">
     <div class="mobsteps"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>ModVoice Onboarding</div><p id="mobp">Step 1 of 9</p><div class="bar"><i id="mobbar"></i></div></div>
     <header class="top"><span class="crumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Home"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span aria-hidden="true">›</span>Onboarding<span aria-hidden="true">›</span><b id="crumb">Specialty</b></span>
-      <span class="topr"><button class="hbtn" data-mon="1" id="monbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Monitoring</button><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
+      <span class="topr"><button class="hbtn" data-mon="1" id="monbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button><span class="pill"><i></i>Autosaved</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="av" title="Shafer Vision Institute">SV</span></span></header>
     <div class="body">
       <main id="center"><section id="view" aria-live="polite"></section></main>
       <aside class="rail" id="rail" aria-label="Practice insights"></aside>
@@ -610,7 +621,7 @@ ${[[1,'Practice profile',[S.p.name,S.p.locs+' locations · '+S.p.providers,'Rout
 [7,'ModRepo',[S.assets.length+' assets, '+S.assets.reduce((t,a)=>t+(a.calls||0),0)+' recorded calls','Training readiness '+ready().pct+'% (deploy at '+NEED+'%)',ready().gaps.length?ready().gaps.length+' use cases need more assets':'All use cases trained']]].map(([g,t,l])=>`<div class="card"><h3><span style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">${t}<span class="status ${S.done[g]?'st-ok':'st-off'}">${S.done[g]?'Confirmed':'Not confirmed'}</span></span><button class="btn sm gh" data-goto="${g}">Edit</button></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
 <div class="card"><div class="cphead"><h2>Hear ${esc(S.v.agent)} before you launch</h2><button class="btn sm p" data-play>Play sample call</button></div><p class="sub">Sample calls follow your settings: ${esc(vo().n)} voice (${vo().d.toLowerCase()}), ${S.v.pace==='slow'?'measured':'standard'} pace, and your call types, scheduling and triage rules.</p><div class="fbar" style="margin-bottom:6px">${Object.entries(CPS).map(([k,v])=>`<button class="fchip" data-cp="${k}" aria-pressed="${S.cp.sc===k}">${v}</button>`).join('')}</div><div id="cpbox" class="cpbox" aria-live="polite"></div></div>
 <div class="card"><div class="row" style="border:0;flex-wrap:wrap"><div class="t"><b>Test line: (555) 019-4471</b><span>Call from any phone to hear ${esc(S.v.agent)} with these settings. Test calls never touch real patient records.</span></div><button class="btn" id="copytest">Copy number</button></div></div></div>
-${ready().ok?navBtns(S.gl.mode==='soft'?'Schedule soft launch':'Schedule launch'):`<div class="blocked" style="margin-top:22px"><p>Training readiness is ${ready().pct}%. Add assets to ModRepo to reach ${NEED}% before launching.</p><button class="btn sm" data-goto="7">Open ModRepo</button></div><div class="nav"><button class="btn" data-go="back">Back</button><button class="btn p" disabled>${S.gl.mode==='soft'?'Schedule soft launch':'Schedule launch'}</button></div>`}`];
+${ready().ok||S.ovr?(ready().ok?'':`<div class="blocked" style="margin-top:22px"><p>Launching with an override at ${ready().pct}% training readiness. Keep the daily limit low and review calls closely on the Soft Launch Dashboard.</p><button class="btn sm" data-goto="7">Open ModRepo</button></div>`)+navBtns(S.gl.mode==='soft'?'Schedule soft launch':'Schedule launch'):`<div class="blocked" style="margin-top:22px"><p>Training readiness is ${ready().pct}%. Add assets to ModRepo to reach ${NEED}% before launching.</p><button class="btn sm" data-goto="7">Open ModRepo</button></div><div class="nav"><button class="btn" data-go="back">Back</button><button class="btn p" disabled>${S.gl.mode==='soft'?'Schedule soft launch':'Schedule launch'}</button></div>`}`];
 const rail=()=>{if(S.mon)return MR();if(S.intro)return`<h2>Results from practices like yours</h2><p class="sub o3" style="margin:-4px 0 0;font-size:15px">Ophthalmology customers, 90 days after go-live</p><div class="rstories">${STORIES.map(x=>`<div class="rs"><span class="seg">${x.seg}</span><b>${x.t}</b><p class="o1">${x.d}</p><div class="sm2 o2">${x.m.map(([a,c])=>`<div><strong>${a}</strong>${c}</div>`).join('')}</div></div>`).join('')}</div><p class="note">Practice results are illustrative sample data.</p>`;
 const s=stat(),r=ready(),nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100),nx=STEPS.findIndex((_,k)=>!S.done[k]);
 return`<div class="card pin"><div class="rhead"><h2>Setup progress</h2><span class="rnum" style="font-size:26px">${op}%</span></div>
@@ -680,7 +691,7 @@ const M=()=>{const d=monData(),D=S.mf.day<0?d.days:[d.days[S.mf.day]],sm=k=>D.re
 const on=INTENTS.filter(i=>S.on[i.id]),w=on.reduce((a,i)=>a+i.share*i.rate,0)||1,ob=on.map(i=>[RL[i.id],Math.round(res*i.share*i.rate/w),'g-res']).concat([['Transferred to staff',tr,'g-tr'],['Urgent escalations',u,'g-u'],['Caller hung up',h,'g-h']]);
 const booked=ob[0]&&on[0].id==='sched'?ob[0][1]:0,cs=d.calls.filter(c=>S.mf.day<0||c.di===S.mf.day),avg=cs.length?cs.reduce((a,c)=>a+c.dur,0)/cs.length:0;
 const soft=S.gl.mode==='soft',top=Math.max(...d.days.map(x=>x.n),soft?S.gl.cap:0)*1.08;
-return`<h1>Soft launch monitoring</h1><p class="lede">Every call ${esc(S.v.agent)} handles, what happened and the full recording. ${S.launched?`Live from ${fwhen()}.`:`Preview: go-live is planned for ${fwhen()}.`}</p>
+return`<h1>Soft Launch Dashboard</h1><p class="lede">Every call ${esc(S.v.agent)} handles, what happened and the full recording. ${S.ovr&&!ready().ok?`Launched with an override at ${ready().pct}% training readiness. `:''}${S.launched?`Live from ${fwhen()}.`:`Preview: go-live is planned for ${fwhen()}.`}</p>
 <div class="stack-g"><div class="ins">${ic.spark}<p>Showing a <b>simulated first week</b> built from your settings: ${soft?`${S.gl.cap} calls a day, ${RT[S.gl.route].toLowerCase()}`:'full launch'}. Change a setting and the numbers follow.</p></div>
 <div class="fbar"><button class="fchip" data-day="-1" aria-pressed="${S.mf.day<0}">All 7 days</button>${d.days.map(x=>`<button class="fchip" data-day="${x.i}" aria-pressed="${S.mf.day===x.i}">${x.wd} ${x.md}</button>`).join('')}</div>
 <div class="kpis"><div class="card"><b>${n.toLocaleString()}</b><span>calls handled</span></div><div class="card"><b>${n?Math.round(res/n*100):0}%</b><span>resolved by ${esc(S.v.agent)}</span></div><div class="card"><b>${tr}</b><span>transferred to staff</span></div><div class="card"><b>${u}</b><span>urgent escalations</span></div><div class="card"><b>${booked}</b><span>appointments booked</span></div><div class="card"><b>${fdur(avg)}</b><span>average call length</span></div></div>
@@ -712,7 +723,13 @@ const m=document.createElement('div');m.className='mback';m.id='modal';m.innerHT
 <div class="mtx" id="mtx">${c.L.map(([w,x],k)=>w==='s'?`<div class="ev">${fdur(c.st[k])} · ${esc(x)}</div>`:`<button class="ln ${w}" data-seek="${k}"><span class="ts">${fdur(c.st[k])}</span><b>${w==='a'?esc(S.v.agent):'Caller'}</b><span>${esc(x)}</span></button>`).join('')}</div></div>
 <div class="mf"><button class="btn" data-rev="${c.id}">${S.rev[c.id]?'Reviewed':'Mark reviewed'}</button>${c.it?`<button class="btn" data-tomr="${c.id}">Add to ModRepo as a training example</button>`:''}</div></div>`;
 m.addEventListener('click',e=>{if(e.target===m)closeCall()});document.body.appendChild(m);plDraw();$('plbtn').focus()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal'))closeCall()});
+let cfmRet=null;
+const closeCfm=()=>{if(!$('cfm'))return;$('cfm').remove();cfmRet?.focus()};
+const askOverride=()=>{cfmRet=document.activeElement;const r=ready(),m=document.createElement('div');m.className='mback';m.id='cfm';
+m.innerHTML=`<div class="mbox cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfmt" aria-describedby="cfmd"><div class="cfmb"><div class="cfmi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></svg></div><h2 id="cfmt">Are you sure you want to proceed?</h2><p id="cfmd">Your agent needs more foundational training before it is taking live calls with patients.</p><p class="cfms">Training readiness is <b>${r.pct}%</b> against the ${NEED}% needed to deploy.</p></div><div class="mf cfmf"><button class="btn" data-ovr="0">Cancel</button><button class="btn p warnb" data-ovr="1">Override</button></div></div>`;
+m.addEventListener('click',e=>{if(e.target===m)closeCfm()});m.addEventListener('keydown',e=>{if(e.key==='Tab'){const f=[...m.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+document.body.appendChild(m);m.querySelector('[data-ovr="0"]').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cfm'))closeCfm();else if($('modal'))closeCall()}});
 const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section class="hero"><div><span class="own"><i></i>Welcome to ModVoice</span>
 <h1 class="hh">Congratulations, ${esc(S.p.name)}. Your ModVoice agent is on its way.</h1>
 <p>In the next ${STEPS.length} steps you'll set up an agent that answers every call, books visits straight into ${esc(S.p.ehr)}, keeps your ModRepo growing and hands urgent eye symptoms to your team right away. We've preselected what works for ophthalmology practices, so most of setup is a quick review.</p>
@@ -729,10 +746,10 @@ const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section clas
 <div class="card go2"><h2>Ready when you are</h2><p>Start with your specialty. You can leave and come back at any point.</p><button class="btn lg" data-start>${S.done.some(Boolean)||S.step>0?'Continue setup':'Start setup'}</button></div></div>
 <p class="note" style="margin-top:0">Network figures are illustrative sample data for this prototype.</p></div>`};
 const render=()=>{
-$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro&&!S.mon?'on':''}" ${S.intro&&!S.mon?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro&&!S.mon,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
+$('steps2').innerHTML=`<li><button data-mon="1" class="${S.mon?'on':''}" ${S.mon?'aria-current="page"':''}><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Soft Launch Dashboard</button></li>`;$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro&&!S.mon?'on':''}" ${S.intro&&!S.mon?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro&&!S.mon,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
 const pct=S.intro?'3%':((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;
 const nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100);$('mobbar').style.width=op+'%';
-$('prog').textContent=S.mon?'Soft launch monitoring':S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.mon?'Monitoring':S.intro?'Welcome':STEPS[S.step];$('monbtn').toggleAttribute('aria-current',!!S.mon);if(S.mon)$('monbtn').setAttribute('aria-current','page');$('mobp').textContent=(S.mon?'Monitoring':S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
+$('prog').textContent=S.mon?(S.launched?'Setup complete':'Soft Launch Dashboard'):S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.mon?'Soft Launch Dashboard':S.intro?'Welcome':STEPS[S.step];$('monbtn').toggleAttribute('aria-current',!!S.mon);if(S.mon)$('monbtn').setAttribute('aria-current','page');$('mobp').textContent=(S.mon?'Soft Launch Dashboard':S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
 const rs=$('rail').scrollTop;$('view').innerHTML=S.mon?M():S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;fit();drawCP();
 const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
@@ -787,10 +804,11 @@ const go=k=>{stopSay();closeCall();S.intro=0;S.mon=0;S.step=Math.max(0,Math.min(
 const reset=k=>{if(k==1)S.p.route='location';if(k==2)Object.assign(S.v,{voice:'warm',pace:'slow'});if(k==3)INTENTS.forEach(i=>S.on[i.id]=!!i.rec);if(k==4)Object.assign(S.sc,{direct:1,waitlist:1,remind:1,newpt:1,window:'90',appts:APPTS.map(a=>({...a}))});if(k==5)Object.assign(S.tr,{flags:[...REDFLAGS],xfer:'tech',after:'oncall'});if(k==8)S.gl={...GL0(),date:S.gl.date,time:S.gl.time};if(k==6)Object.assign(S.ig,{ehrw:1,pm:1,elig:1,sms:1});render()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.dataset.spec!==undefined){if(t.getAttribute('aria-disabled')==='true')return;S.spec=t.dataset.spec;render();return}
-if(t.dataset.intro){closeCall();S.intro=1;S.mon=0;S.launched=false;render();setY(0);return}
+if(t.dataset.intro){closeCall();S.intro=1;S.mon=0;render();setY(0);return}
 if(t.dataset.mon){closeCall();stopSay();S.mon=1;render();setY(0);return}
 if(t.dataset.listen!==undefined){openCall(t.dataset.listen);return}
 if(t.dataset.mclose!==undefined){closeCall();return}
+if(t.dataset.ovr!==undefined){closeCfm();if(t.dataset.ovr==='1'){S.ovr=1;S.done[7]=1;go(8);toast('Override applied. ModRepo step confirmed.')}return}
 if(t.dataset.pl!==undefined){plPlay();return}
 if(t.dataset.seek!==undefined){const was=PL.on;plStop();PL.i=+t.dataset.seek;if(was)plPlay();else plDraw();return}
 if(t.dataset.rev){S.rev[t.dataset.rev]=1;t.textContent='Reviewed';const sy=getY();render();setY(sy);toast('Marked as reviewed');return}
@@ -802,10 +820,10 @@ if(t.dataset.say){e.preventDefault();say(t.dataset.say);return}
 if(t.dataset.play!==undefined){playCP();return}
 if(t.dataset.cp){clearInterval(cpT);S.cp.sc=t.dataset.cp;S.cp.n=99;keep();return}
 if(t.dataset.start!==undefined){go(S.step);return}
-if(t.dataset.go==='next'){if(S.step===STEPS.length-1){S.launched=true;render();return}S.done[S.step]=1;go(S.step+1);return}
+if(t.dataset.go==='next'){if(S.step===7&&!ready().ok&&!S.ovr){askOverride();return}if(S.step===STEPS.length-1){S.done[S.step]=1;S.launched=true;S.mon=1;render();setY(0);toast(`${S.gl.mode==='soft'?'Soft launch':'Launch'} scheduled for ${fwhen()}`);return}S.done[S.step]=1;go(S.step+1);return}
 if(t.dataset.go==='back'){go(S.step-1);return}
 if(t.id==='unlaunch'){S.launched=false;render();return}
-if(t.dataset.goto!==undefined){S.launched=false;go(+t.dataset.goto);return}
+if(t.dataset.goto!==undefined){go(+t.dataset.goto);return}
 if(t.dataset.apply){reset(+t.dataset.apply);return}
 if(t.dataset.rmflag!==undefined){S.tr.flags.splice(+t.dataset.rmflag,1);render();return}
 if(t.dataset.filt){S.al.f=t.dataset.filt;keep();return}
