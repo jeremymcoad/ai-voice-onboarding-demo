@@ -29,9 +29,12 @@ Each setup step has a recommendation note ("73% of ophthalmologists in our netwo
 - Any step can be opened at any time from the sidebar. A step gets its checkmark only when the user presses **Confirm**, and a pinned *Setup progress* widget at the top of the right panel shows overall progress, with one segment per step.
 - **Review & launch** includes a playable sample call (glasses order, booking an exam, urgent symptom) that follows the user's settings.
 
-## Monitoring
+## Soft Launch Dashboard
 
-The **Monitoring** button in the header opens a dashboard for the soft launch: calls handled, share resolved, transfers, urgent escalations, bookings and average call length; calls per day against the daily limit (click a day to filter); a breakdown of call outcomes; and a searchable list of calls. **Listen** opens any call with an AI summary, the full transcript with timestamps and playback of the whole call (with speed control and click-to-seek), plus *Mark reviewed* and *Add to ModRepo as a training example*. The right panel shows launch status, quality against the 95% ramp-up bar and calls that need review. The data is a simulated first week generated from the current settings.
+Confirming the ModRepo step while training readiness is below 90% opens a dialog: *Are you sure you want to proceed? Your agent needs more foundational training before it is taking live calls with patients.* **Cancel** stays on the step; **Override** confirms it and lets you finish setup, including the soft launch. Confirming Review & launch schedules the launch and lands you on the dashboard.
+
+
+The **Soft Launch Dashboard** link at the bottom of the left sidebar (also the **Dashboard** button in the header) opens a dashboard for the soft launch: calls handled, share resolved, transfers, urgent escalations, bookings and average call length; calls per day against the daily limit (click a day to filter); a breakdown of call outcomes; and a searchable list of calls. **Listen** opens any call with an AI summary, the full transcript with timestamps and playback of the whole call (with speed control and click-to-seek), plus *Mark reviewed* and *Add to ModRepo as a training example*. The right panel shows launch status, quality against the 95% ramp-up bar and calls that need review. The data is a simulated first week generated from the current settings.
 
 ## Test chat
 
