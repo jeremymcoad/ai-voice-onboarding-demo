@@ -1,4 +1,4 @@
-# AI Voice Onboarding Demo
+# ModVoice Onboarding Demo
 
 Clickable prototype of the onboarding workflow a practice uses to set up its AI voice agent. The demo customer is Shafer Vision Institute.
 
@@ -8,11 +8,11 @@ Open `index.html` in a browser. It's a single file with no build step and no dep
 
 ## Flow
 
-The workflow opens on a **welcome page** that congratulates the practice, shows how Voice AI changed front-desk call volume at other ophthalmology practices, gives three example practice results, explains the three parts of setup and lists what to have ready.
+The workflow opens on a **welcome page** that congratulates the practice, shows how ModVoice changed front-desk call volume at other ophthalmology practices, gives three example practice results, explains the three parts of setup and lists what to have ready.
 
 1. **Specialty**: all 12 specialties are listed. Only Ophthalmology can be selected in this prototype.
 2. **Practice profile**: practice details and how to route calls the agent can't finish.
-3. **Voice & greeting**: voice, pace, agent name, languages, greeting script.
+3. **Voice & greeting**: 5 voices with samples, pace, agent name and greeting script with a Play greeting button. Advanced Language Detection is always on.
 4. **Call types**: 9 eye care call types, 7 preselected.
 5. **Scheduling rules**: per visit type, whether the agent books directly or staff review first, plus waitlist, reminders and booking window.
 6. **Urgent triage**: red-flag symptoms that trigger an immediate human transfer, after-hours routing and a 911 safeguard.
@@ -27,6 +27,10 @@ Each setup step has a recommendation note ("73% of ophthalmologists in our netwo
 - On desktop the middle section scrolls on its own while a fixed panel on the right stays in view: practice results on the welcome page, and training readiness plus projected impact on every setup step.
 - Any step can be opened at any time from the sidebar. A step gets its checkmark only when the user presses **Confirm**, and the overall setup progress bar sits next to *Autosaved*.
 - **Review & launch** includes a playable sample call (glasses order, booking an exam, urgent symptom) that follows the user's settings.
+
+## Test chat
+
+A chat button in the bottom-right corner of every page opens a text chat with the agent. Its replies follow the user's current settings: call types on or off, how each visit type is booked, red-flag symptoms and transfer target, the 911 safeguard, ModRepo training gaps and Advanced Language Detection (try writing in Spanish). Suggested messages sit above the input.
 
 ## Sample data
 
