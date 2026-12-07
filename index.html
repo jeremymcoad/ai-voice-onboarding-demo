@@ -42,7 +42,6 @@ aside.side{color:var(--ink);padding:24px 14px 92px;display:flex;flex-direction:c
 .steps .on{background:var(--panel);font-weight:600;box-shadow:0 1px 3px rgba(60,40,140,.08)}
 .steps .on .n{border-color:var(--leaf);color:var(--leafd)}
 .steps .done .n{background:var(--leaf);border-color:var(--leaf);color:#fff}
-.sidefoot{margin-top:auto;font-size:13px;color:var(--mute);padding:0 8px}
 .bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--leaf) 18%,transparent);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--leaf);transition:width .4s}
 .wrap{margin:14px 14px 14px 0;background:var(--panel);border-radius:20px;box-shadow:0 10px 40px rgba(70,50,170,.08);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);align-self:start;min-height:calc(100% - 28px);overflow:hidden;display:flex;flex-direction:column}
@@ -466,7 +465,6 @@ input[type=date],input[type=time]{font-size:16px;padding:10px 12px;border-radius
     <div class="slab">ONBOARDING</div>
     <ol class="steps" id="steps"></ol>
     <ol class="steps sdash" id="steps2"></ol>
-    <div class="sidefoot"><span id="prog">Step 1 of 9</span><div class="bar"><i id="progbar"></i></div></div>
   </aside>
   <div class="wrap">
     <div class="mobsteps"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/></svg></div>ModVoice Onboarding</div><p id="mobp">Step 1 of 9</p><div class="bar"><i id="mobbar"></i></div></div>
@@ -822,9 +820,9 @@ const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section clas
 <p class="note" style="margin-top:0">Network figures are illustrative sample data for this prototype.</p></div>`};
 const render=()=>{
 $('steps2').innerHTML=`<li><button data-mon="1" class="${S.mon?'on':''}" ${S.mon?'aria-current="page"':''}><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Soft Launch Dashboard</button></li>`;$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro&&!S.mon?'on':''}" ${S.intro&&!S.mon?'aria-current="page"':''}><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Welcome</button></li>`+STEPS.map((t,k)=>{const on=k===S.step&&!S.intro&&!S.mon,dn=S.done[k]||S.launched;return`<li><button data-goto="${k}" class="${on?'on ':''}${dn?'done':''}" ${on?'aria-current="step"':''}><span class="n">${dn?ic.check:k+1}</span>${t}</button></li>`}).join('');
-const pct=S.intro?'3%':((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;
+
 const nd=S.launched?STEPS.length:STEPS.filter((_,k)=>S.done[k]).length,op=Math.round(nd/STEPS.length*100);$('mobbar').style.width=op+'%';
-$('prog').textContent=S.mon?(S.launched?'Setup complete':'Soft Launch Dashboard'):S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.mon?'Soft Launch Dashboard':S.intro?'Welcome':STEPS[S.step];$('monbtn').toggleAttribute('aria-current',!!S.mon);if(S.mon)$('monbtn').setAttribute('aria-current','page');$('mobp').textContent=(S.mon?'Soft Launch Dashboard':S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
+$('crumb').textContent=S.mon?'Soft Launch Dashboard':S.intro?'Welcome':STEPS[S.step];$('monbtn').toggleAttribute('aria-current',!!S.mon);if(S.mon)$('monbtn').setAttribute('aria-current','page');$('mobp').textContent=(S.mon?'Soft Launch Dashboard':S.intro?'Welcome':`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`)+` · ${nd} of ${STEPS.length} confirmed`;
 const rs=$('rail').scrollTop;$('view').innerHTML=S.mon?M():S.intro?L():V[S.step]();$('rail').innerHTML=rail();$('rail').scrollTop=rs;fit();drawCP();
 const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
