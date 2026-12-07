@@ -8,7 +8,7 @@ Open `index.html` in a browser. It's a single file with no build step and no dep
 
 ## Flow
 
-The workflow opens on a **welcome page** that congratulates the practice, shows how ModVoice changed front-desk call volume at other ophthalmology practices, gives three example practice results, explains the three parts of setup and lists what to have ready.
+The workflow opens on a **welcome page** that congratulates the practice, shows how ModVoice changed front-desk call volume at other ophthalmology practices, gives two example practice results and six product differentiators (built for ophthalmology, books straight into the EHR, clinical red-flag triage, ModRepo data ownership, live language detection, and safe launch with full call recordings), explains the three parts of setup and lists what to have ready.
 
 1. **Specialty**: all 12 specialties are listed. Only Ophthalmology can be selected in this prototype.
 2. **Practice profile**: practice details and how to route calls the agent can't finish.
@@ -25,7 +25,7 @@ Each setup step has a recommendation note ("73% of ophthalmologists in our netwo
 
 ## Layout and navigation
 
-- On desktop the middle section scrolls on its own while a fixed, non-scrolling panel on the right stays in view: practice results on the welcome page, and training readiness plus projected impact on every setup step.
+- On desktop the middle section scrolls on its own while a fixed, non-scrolling panel on the right stays in view: practice results and "Why ModVoice" differentiators on the welcome page, and training readiness plus projected impact on every setup step.
 - Any step can be opened at any time from the sidebar. A step gets its checkmark only when the user presses **Confirm**, and a pinned *Setup progress* widget at the top of the right panel shows overall progress, with one segment per step.
 - **Review & launch** includes a playable sample call (glasses order, booking an exam, urgent symptom) that follows the user's settings.
 
