@@ -1,3 +1,24 @@
 # AI Voice Onboarding Demo
 
-Prototype onboarding workflow for configuring a practice's AI voice agent.
+Clickable prototype of the onboarding workflow a practice uses to set up its AI voice agent. The demo customer is Shafer Vision Institute.
+
+## Run it
+
+Open `index.html` in a browser. It's a single file with no build step and no dependencies apart from the DM Sans font from Google Fonts.
+
+## Flow
+
+1. **Specialty**: all 12 specialties are listed. Only Ophthalmology can be selected in this prototype.
+2. **Practice profile**: practice details and how to route calls the agent can't finish.
+3. **Voice & greeting**: voice, pace, agent name, languages, greeting script.
+4. **Call types**: 9 eye care call types, 7 preselected.
+5. **Scheduling rules**: per visit type, whether the agent books directly or staff review first, plus waitlist, reminders and booking window.
+6. **Urgent triage**: red-flag symptoms that trigger an immediate human transfer, after-hours routing and a 911 safeguard.
+7. **Integrations**: EHR read/write, optical order status, eligibility, texting, phone connection.
+8. **Review & launch**: summary with edit links, test line, launch confirmation.
+
+Each setup step has a recommendation note ("73% of ophthalmologists in our network...") and a "Reset to recommended" button. A side panel projects the share of calls resolved without staff and updates as settings change.
+
+## Sample data
+
+Network statistics, projections, practice details and 555 phone numbers are placeholders for the demo.
