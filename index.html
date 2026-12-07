@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice AI Onboarding</title>
-<meta name="claude:search" content="A step-by-step onboarding wizard prototype for configuring an AI phone agent at a medical practice. The user picks a specialty, then reviews recommended settings for practice details, voice, call types, scheduling, urgent-symptom escalation and integrations before launching. A data repository section lets the user upload labelled training files, read an AI summary of each, and track per-use-case training progress toward a deploy-ready bar. Soft lavender SaaS look with a light sidebar stepper, a white main panel with breadcrumb bar, purple accents, serif figures, recommendation callouts and a live projected-impact panel.">
+<meta name="claude:search" content="Opens on a welcome page congratulating the practice, with results from similar practices. A step-by-step onboarding wizard prototype for configuring an AI phone agent at a medical practice. The user picks a specialty, then reviews recommended settings for practice details, voice, call types, scheduling, urgent-symptom escalation and integrations before launching. A data repository section lets the user upload labelled training files, read an AI summary of each, and track per-use-case training progress toward a deploy-ready bar. Soft lavender SaaS look with a light sidebar stepper, a white main panel with breadcrumb bar, purple accents, serif figures, recommendation callouts and a live projected-impact panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +189,42 @@ td select{min-height:38px;padding:6px 8px;font-size:15px}
 .blocked{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ambt);color:var(--amberd);border-radius:12px;padding:12px 14px;font-size:15px}
 .blocked p{margin:0;flex:1 1 240px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
+main.full{grid-template-columns:minmax(0,1fr)}
+.rail:empty{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch;background:linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--teal) 10%,var(--card)));border:1px solid var(--tintb);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.hero .hh{font-size:clamp(30px,3.4vw,42px);line-height:1.08;margin:14px 0 12px}
+.hero p{margin:0 0 20px;max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px;color:var(--mute)}
+.btn.lg{min-height:50px;padding:0 26px;font-size:16px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.chart .big{font-size:clamp(36px,4vw,46px)}
+.wkc{flex:1;min-height:170px;display:flex;align-items:flex-end;gap:5px;margin-top:14px;border-bottom:1px solid var(--line)}
+.wkc i{flex:1;border-radius:4px 4px 0 0;background:var(--blue);display:block}
+.wkc i:first-child{background:var(--leaf)}
+.wkc i:last-child{background:var(--teal)}
+.wkl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats .card{padding:16px 18px}
+.stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(28px,3vw,36px);line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+.sec h2{font-size:20px;margin:6px 0 4px}
+.how,.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.how .card b,.stories .card b{display:block;font-size:16px;margin:10px 0 4px}
+.how .card p,.stories .card p{margin:0;font-size:14px;color:var(--mute)}
+.hic{width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--leafd);display:grid;place-items:center}
+.seg{font-size:13px;font-weight:600;color:var(--leafd)}
+.sm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.sm2 div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.sm2 strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--ink)}
+.prep{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.prep ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.prep li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.prep li svg{flex:none;margin-top:4px;color:var(--teald)}
+.go2{background:var(--leaf);color:#fff;border:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.go2 h2{color:#fff}
+.go2 p{margin:0;opacity:.9;font-size:15px}
+.go2 .btn{align-self:flex-start;background:#fff;color:#4a3bc0;border-color:#fff}
+@media(max-width:900px){.hero,.prep{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.stories{grid-template-columns:minmax(0,1fr)}}
 .mr{background:linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--teal) 10%,var(--card)));border:1px solid var(--tintb);border-radius:16px;padding:22px}
 .mrh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .mrb{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em}
@@ -253,7 +289,7 @@ const APPTS=[
 {n:'Cataract surgery consult',m:'staff',rec:'staff'},{n:'LASIK / refractive consult',m:'ai',rec:'ai'},{n:'Retina injection visit',m:'staff',rec:'staff'}];
 const REDFLAGS=['Sudden vision loss','New flashes or floaters','Curtain or shadow over vision','Chemical splash to the eye','Eye injury or trauma','Severe eye pain after surgery','Sudden double vision'];
 const EHRS=['ModMed EMA','Nextech','NextGen Office','Compulink','eyefinity','Epic'];
-const S={step:0,max:0,spec:'Ophthalmology',launched:false,
+const S={intro:1,step:0,max:0,spec:'Ophthalmology',launched:false,
 p:{name:'Shafer Vision Institute',locs:'3',phone:'(555) 014-2200',ehr:'ModMed EMA',hours:'Mon–Fri 8:00 am – 5:00 pm',providers:'9 (5 MD, 4 OD)',route:'location'},
 v:{voice:'warm',agent:'Ava',lang:{en:1,es:1},greet:'Thank you for calling Shafer Vision Institute. This is Ava, the practice’s virtual assistant. I can help you schedule, check on glasses or contacts, or answer questions. How can I help today?',pace:'slow'},
 on:Object.fromEntries(INTENTS.map(i=>[i.id,!!i.rec])),
@@ -381,18 +417,41 @@ const rail=()=>{const s=stat(),r=ready();return`<div class="card"><div class="rh
 <div class="who" style="text-align:right">Caller</div><div class="bub me">Hi, are my new glasses ready to pick up?</div>
 <div class="who">${esc(S.v.agent)}</div><div class="bub">${S.on.optical?'I found your order. Your progressive lenses arrived yesterday and are ready at the optical shop. Would you like the pickup hours?':'Let me connect you with our optical team, who can check on that for you.'}</div></div>
 <p class="note">Network figures and projections are illustrative sample data for this prototype.</p>`};
+const WK=[2140,1610,1120,860,640,520,430,380,340,310,290,275];
+const STORIES=[
+{seg:'Cataract & refractive group · 4 locations, 14 providers',t:'Moved 3 front-desk staff to surgical coordination',d:'Post-op questions now get answers from approved scripts at any hour, and only true concerns reach the surgical team.',m:[['91%','calls resolved by the agent'],['12 days','from kickoff to go-live']]},
+{seg:'Glaucoma & medical retina practice · 2 locations',t:'Same-day refill handling instead of 2-day callbacks',d:'The agent collects drop, pharmacy and last-visit details, so technicians approve refills in one pass.',m:[['96%','refill calls with no staff phone time'],['−58%','repeat calls about refills']]},
+{seg:'Comprehensive & pediatric eye care · 1 location',t:'Booked new patients while the office was closed',d:'English and Spanish callers book exams in the evening and at weekends, and reminder calls cut empty slots.',m:[['42%','of new bookings made after hours'],['−31%','no-shows']]}];
+const L=()=>{const max=Math.max(...WK);return`<div class="stack-g"><section class="hero"><div><span class="own"><i></i>Welcome to Voice AI</span>
+<h1 class="hh">Congratulations, ${esc(S.p.name)}. Your Voice AI agent is on its way.</h1>
+<p>In the next 9 steps you'll set up an agent that answers every call, books visits straight into ${esc(S.p.ehr)}, keeps your ModRepo growing and hands urgent eye symptoms to your team right away. We've preselected what works for ophthalmology practices, so most of setup is a quick review.</p>
+<div class="cta"><button class="btn p lg" data-start>${S.max>0?'Continue setup':'Start setup'}</button><span>About 25 minutes · Saved as you go</span></div></div>
+<div class="chart"><h2>Calls reaching the front desk each week</h2><p class="sub" style="margin:0">Ophthalmology practices on Voice AI, median of the network</p>
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><div class="big">−87%</div><span style="color:var(--mute);font-size:14px">${WK[0].toLocaleString()} → ${WK[WK.length-1]} calls by week 12</span></div>
+<div class="wkc" role="img" aria-label="Weekly front-desk calls fall from ${WK[0]} before go-live to ${WK[WK.length-1]} by week 12">${WK.map(v=>`<i style="height:${v/max*100}%"></i>`).join('')}</div><div class="wkl"><span>Before</span><span>Week 4</span><span>Week 8</span><span>Week 12</span></div></div></section>
+<div class="stats"><div class="card"><b>87%</b><span>fewer calls reaching the front desk</span></div><div class="card"><b>31%</b><span>fewer no-shows with reminders</span></div><div class="card"><b>140 hrs</b><span>of staff time back each week</span></div><div class="card"><b>24/7</b><span>every call answered, in English and Spanish</span></div></div>
+<section class="sec"><h2>How it works</h2><p class="sub" style="margin:0">Three parts, all in this workflow.</p><div class="how">
+<div class="card"><span class="hic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/></svg></span><b>Configure</b><p>Confirm your practice, voice, call types, scheduling rules and urgent triage. Recommended settings are already chosen.</p></div>
+<div class="card"><span class="hic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><b>Train with ModRepo</b><p>Add call recordings, scripts and policies. We build your data repo, you keep it, and the agent learns from it.</p></div>
+<div class="card"><span class="hic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l6-6 4 4 6-8"/><path d="M16 9h4v4"/></svg></span><b>Launch and improve</b><p>Place a test call, go live, then review the first 200 calls with your success manager.</p></div></div></section>
+<section class="sec"><h2>Results from practices like yours</h2><p class="sub" style="margin:0">Ophthalmology customers 90 days after go-live.</p><div class="stories">${STORIES.map(x=>`<div class="card"><span class="seg">${x.seg}</span><b>${x.t}</b><p>${x.d}</p><div class="sm2">${x.m.map(([a,c])=>`<div><strong>${a}</strong>${c}</div>`).join('')}</div></div>`).join('')}</div></section>
+<div class="prep"><div class="card"><h2>Have these ready</h2><p class="sub" style="margin:0">Nothing is required to start. These make setup faster.</p><ul>${['Admin access to '+esc(S.p.ehr),'Your phone carrier and main number details','1 to 3 months of call recordings, if you keep them','Post-op instructions, refill and cancellation policies','Who takes urgent calls in hours and after hours'].map(x=>`<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>${x}</li>`).join('')}</ul></div>
+<div class="card go2"><h2>Ready when you are</h2><p>Start with your specialty. You can leave and come back at any point.</p><button class="btn lg" data-start>${S.max>0?'Continue setup':'Start setup'}</button></div></div>
+<p class="note" style="margin-top:0">Network figures and practice results are illustrative sample data for this prototype.</p></div>`};
 const render=()=>{
-$('steps').innerHTML=STEPS.map((t,k)=>`<li><button data-goto="${k}" class="${k===S.step?'on':k<S.max||S.launched?'done':''}" ${k>S.max?'disabled':''} ${k===S.step?'aria-current="step"':''}><span class="n">${k<S.max&&k!==S.step||S.launched?ic.check:k+1}</span>${t}</button></li>`).join('');
-const pct=((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;$('mobbar').style.width=pct;
-$('prog').textContent=`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=STEPS[S.step];$('mobp').textContent=`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`;
-$('view').innerHTML=V[S.step]();$('rail').innerHTML=rail();
+$('steps').innerHTML=`<li><button data-intro="1" class="${S.intro?'on':'done'}" ${S.intro?'aria-current="page"':''}><span class="n">${S.intro?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>':ic.check}</span>Welcome</button></li>`+STEPS.map((t,k)=>`<li><button data-goto="${k}" class="${k===S.step&&!S.intro?'on':k<S.max||S.launched?'done':''}" ${k>S.max?'disabled':''} ${k===S.step&&!S.intro?'aria-current="step"':''}><span class="n">${(k<S.max&&k!==S.step)||S.launched?ic.check:k+1}</span>${t}</button></li>`).join('');
+const pct=S.intro?'3%':((S.step+1)/STEPS.length*100)+'%';$('progbar').style.width=pct;$('mobbar').style.width=pct;
+$('prog').textContent=S.intro?`${STEPS.length} steps · about 25 minutes`:`Step ${S.step+1} of ${STEPS.length}`;$('crumb').textContent=S.intro?'Welcome':STEPS[S.step];$('mobp').textContent=S.intro?`Welcome · ${STEPS.length} steps, about 25 minutes`:`Step ${S.step+1} of ${STEPS.length} · ${STEPS[S.step]}`;
+document.querySelector('main').classList.toggle('full',!!S.intro);$('view').innerHTML=S.intro?L():V[S.step]();$('rail').innerHTML=S.intro?'':rail();
 const uf=$('upform');if(uf)uf.addEventListener('submit',e=>{e.preventDefault();const fl=$('up.file').files[0];if(!fl){$('upmsg').textContent='Choose a file to upload first.';$('upmsg').style.color='var(--warn)';return}S.up.l=$('up.l').value;S.up.uc=$('up.uc').value;addAsset(fl.name,S.up.l,S.up.uc,0);toast(`Uploaded ${fl.name}`)});
 const f=$('flagform');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=$('newflag').value.trim();if(v){S.tr.flags.push(v);render();$('newflag').focus()}});};
 let tt;const toast=(m,undo)=>{document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`<span></span>${undo?'<button>Undo</button>':''}`;d.firstChild.textContent=m;if(undo)d.querySelector('button').onclick=()=>{undo();d.remove()};document.body.appendChild(d);tt=setTimeout(()=>d.remove(),5000)};
-const go=k=>{S.step=Math.max(0,Math.min(STEPS.length-1,k));S.max=Math.max(S.max,S.step);render();window.scrollTo({top:0});const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const go=k=>{S.intro=0;S.step=Math.max(0,Math.min(STEPS.length-1,k));S.max=Math.max(S.max,S.step);render();window.scrollTo({top:0});const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 const reset=k=>{if(k==1)S.p.route='location';if(k==2)Object.assign(S.v,{voice:'warm',pace:'slow',lang:{en:1,es:1}});if(k==3)INTENTS.forEach(i=>S.on[i.id]=!!i.rec);if(k==4)Object.assign(S.sc,{direct:1,waitlist:1,remind:1,newpt:1,window:'90',appts:APPTS.map(a=>({...a}))});if(k==5)Object.assign(S.tr,{flags:[...REDFLAGS],xfer:'tech',after:'oncall'});if(k==6)Object.assign(S.ig,{ehrw:1,pm:1,elig:1,sms:1});render()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.dataset.spec!==undefined){if(t.getAttribute('aria-disabled')==='true')return;S.spec=t.dataset.spec;render();return}
+if(t.dataset.intro){S.intro=1;S.launched=false;render();window.scrollTo({top:0});return}
+if(t.dataset.start!==undefined){go(S.step);return}
 if(t.dataset.go==='next'){if(S.step===STEPS.length-1){S.launched=true;render();return}go(S.step+1);return}
 if(t.dataset.go==='back'){go(S.step-1);return}
 if(t.id==='unlaunch'){S.launched=false;render();return}

@@ -8,6 +8,8 @@ Open `index.html` in a browser. It's a single file with no build step and no dep
 
 ## Flow
 
+The workflow opens on a **welcome page** that congratulates the practice, shows how Voice AI changed front-desk call volume at other ophthalmology practices, gives three example practice results, explains the three parts of setup and lists what to have ready.
+
 1. **Specialty**: all 12 specialties are listed. Only Ophthalmology can be selected in this prototype.
 2. **Practice profile**: practice details and how to route calls the agent can't finish.
 3. **Voice & greeting**: voice, pace, agent name, languages, greeting script.
